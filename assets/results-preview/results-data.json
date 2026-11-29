@@ -340,6 +340,13 @@
         18.22,
         3.2
       ],
+      "pareto_methods": [
+        {
+          "method": "UniWAM",
+          "success_rate": 68.32,
+          "source": "JEPA_Manipulation-11.pdf, Table 5, page 16; verified in Overleaf 2026-11-11"
+        }
+      ],
       "displayed_methods": [
         "InternW0-Δ",
         "Qwen-RobotManip Context",

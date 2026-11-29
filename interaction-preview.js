@@ -13,9 +13,9 @@
       window.addEventListener(event, () => navigation.abort(), {passive:true, signal:navigation.signal});
     }
   }
-  const {modelMetadata, simulationTooltip} = await import('./model-metadata.js?v=20261125-gigabrain-hours');
+  const {modelMetadata, simulationTooltip} = await import('./model-metadata.js?v=20261129-robotwin-pareto');
   const tooltip = simulationTooltip();
-  const response = await fetch('assets/results-preview/results-data.json?v=20261124-robotwin-comparison');
+  const response = await fetch('assets/results-preview/results-data.json?v=20261129-robotwin-pareto');
   if (!response.ok) throw new Error('Results unavailable');
   const {simulation} = await response.json();
   const panelOrder=['simulation-libero-random','simulation-robotwin-random'];
@@ -196,7 +196,9 @@
   }
 
   for(const panel of panels){
-    const rows=panel.methods.map(row=>{
+    const methods = [...panel.methods, ...(panel.pareto_methods ?? [])]
+      .sort((a, b) => b.success_rate - a.success_rate);
+    const rows=methods.map(row=>{
       const meta=modelMetadata[row.method]; if(!meta)throw new Error(`Missing model metadata: ${row.method}`);
       const params=Number.parseFloat(meta.size);
       const match=meta.pretrain.match(/^([\d,]+)(\+)? h$/);

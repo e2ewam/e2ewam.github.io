@@ -136,6 +136,11 @@ export const modelMetadata = {
     "pretrain": "4,983 h",
     "extra": null
   },
+  "UniWAM": {
+    "size": "8.0B parameters",
+    "pretrain": "10,013 h",
+    "extra": "8.3M VL"
+  },
   "ME-DEX1.0": {
     "size": "6.3B parameters",
     "pretrain": "1.01M episodes (est.)",
