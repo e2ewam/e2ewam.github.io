@@ -63,10 +63,14 @@
   await document.fonts.ready;
   const labelMeasure=document.createElement('canvas').getContext('2d');
   const fontFamily=getComputedStyle(root).fontFamily;
+  const robotwinEnlargedBubbles = new Set(['UniWAM', 'π₀.₅', 'Spatial Forcing', 'ABot-M0']);
   const robotwinHours = {
     samples: [5000, 20000, 40000],
-    radius: hours => 10 * Math.sqrt(hours / 10000),
-    description: 'Circle area is proportional to embodied pretraining hours.'
+    radius(hours, method) {
+      const scale = robotwinEnlargedBubbles.has(method) ? 1.18 : 1;
+      return scale * 10 * Math.sqrt(hours / 10000);
+    },
+    description: 'Circle sizes reflect embodied pretraining hours.'
   };
   const liberoHours = {
     samples: [10000, 40000, 100000],
@@ -123,12 +127,13 @@
                   el('path',{d:`M ${ox} 436 V ${oy} H 946`,class:'pareto-reference','aria-label':'E2EWAM parameter and success reference'}));
     svg.append(guides);
     const pointGroup=el('g');svg.append(pointGroup);
-    const pointBoxes=rows.map(r=>{const pad=(r.hours>0?radius(r.hours):5)+3;return {x:x(r.params)-pad,y:y(r.success_rate)-pad,w:pad*2,h:pad*2};});
+    const pointBoxes=rows.map(r=>{const pad=(r.hours>0?radius(r.hours,r.method):5)+3;return {x:x(r.params)-pad,y:y(r.success_rate)-pad,w:pad*2,h:pad*2};});
     const labels=[];
     const ordered=[...rows].sort((a,b)=>(b.method==='E2EWAM')-(a.method==='E2EWAM')||b.success_rate-a.success_rate);
     for(const r of ordered){
       const cx=x(r.params),cy=y(r.success_rate),ours=r.method==='E2EWAM';
-      const group=el('g',{class:`pareto-point${ours?' ours':''}`,'data-method':r.method,'data-radius':r.hours>0?radius(r.hours):4,role:'button','aria-label':`${r.method}: ${fmt(r.success_rate)}% success, ${r.params}B parameters. ${modelMetadata[r.method].pretrain} embodied pretraining.`});
+      const rr=r.hours>0?radius(r.hours,r.method):4;
+      const group=el('g',{class:`pareto-point${ours?' ours':''}`,'data-method':r.method,'data-radius':rr,role:'button','aria-label':`${r.method}: ${fmt(r.success_rate)}% success, ${r.params}B parameters. ${modelMetadata[r.method].pretrain} embodied pretraining.`});
       if (!ours) {
         const order = peerOrder.get(r.method);
         group.style.setProperty('--pareto-point-order', order);
@@ -138,7 +143,7 @@
       if(r.hours===null)group.append(el('path',{d:`M ${cx} ${cy-6} l6 6 l-6 6 l-6 -6 Z`,class:'pareto-symbol'}));
       else if(r.hours===0)group.append(zeroMark(cx,cy));
       else{
-        const bubble=el('circle',{cx,cy,r:radius(r.hours),class:'pareto-bubble'});
+        const bubble=el('circle',{cx,cy,r:rr,class:'pareto-bubble'});
         // Hatching denotes explicitly quantified image–text data, as in the teaser.
         if(/M.*VL/.test(modelMetadata[r.method].extra||''))bubble.style.fill=`url(#${patternId})`;
         group.append(bubble);group.append(el('circle',{cx,cy,r:2.5,class:'pareto-center'}));
@@ -149,7 +154,6 @@
       labelMeasure.font=`${ours?'700 16px':'400 15px'} ${fontFamily}`;
       const w=Math.max(...lines.map(line=>labelMeasure.measureText(line).width))+12,h=21*lines.length;
       let chosen=null,best=Infinity;
-      const rr=r.hours>0?radius(r.hours):4;
       // Prefer adjacent horizontal labels; search farther only to resolve collisions.
       const offsets=[0,-h/2-rr-6,h/2+rr+6,-24,24,-48,48,-72,72,-96,96,-120,120,-144,144,-168,168,-192,192,-216,216];
       for(const sy of offsets)for(const dx of [rr+6,-w-rr-6,-w/2,30,-w-30,60,-w-60]){
