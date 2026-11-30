@@ -20,6 +20,15 @@
   line-height: 1.25;
 }
 
+#study .slow-feature-panel-label {
+  display: block;
+  margin-block-end: .24em;
+  color: var(--slow-muted);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 #study .slow-feature-heading {
   display: flex;
   justify-content: space-between;
