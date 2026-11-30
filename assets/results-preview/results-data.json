@@ -885,31 +885,31 @@
           ],
           "progress_score": [
             61.7,
-            80.0,
+            83.33333333333333,
             65.0,
             83.33333333333334,
             72.5
           ],
           "macro_success_rate": 50.0,
-          "macro_progress_score": 72.50666666666666
+          "macro_progress_score": 73.17333333333333
         },
         "OpenWAM-α": {
           "success_rate": [
             50.0,
-            35.0,
+            30.0,
             65.0,
             60.0,
             75.0
           ],
           "progress_score": [
             66.7,
-            70.0,
+            76.66666666666667,
             75.0,
             83.33333333333334,
             87.5
           ],
-          "macro_success_rate": 57.0,
-          "macro_progress_score": 76.50666666666666
+          "macro_success_rate": 56.0,
+          "macro_progress_score": 77.84
         },
         "E2EWAM": {
           "success_rate": [
@@ -921,13 +921,13 @@
           ],
           "progress_score": [
             81.7,
-            90.0,
+            88.33333333333333,
             90.0,
             90.83333333333333,
             90.0
           ],
           "macro_success_rate": 74.0,
-          "macro_progress_score": 88.50666666666666
+          "macro_progress_score": 88.17333333333332
         }
       },
       "model_order_by_capability": [
@@ -984,31 +984,31 @@
           ],
           "progress_score": [
             56.70000000000001,
-            63.3,
+            56.666666666666664,
             53.333333333333336,
             56.666666666666664,
             62.5
           ],
           "macro_success_rate": 27.333333333333332,
-          "macro_progress_score": 58.5
+          "macro_progress_score": 57.17333333333333
         },
         "OpenWAM-α": {
           "success_rate": [
             28.333333333333332,
-            10.0,
+            15.0,
             25.0,
             5.0,
             40.0
           ],
           "progress_score": [
             40.53333333333333,
-            51.7,
+            56.666666666666664,
             50.0,
             29.166666666666668,
             70.0
           ],
-          "macro_success_rate": 21.666666666666664,
-          "macro_progress_score": 48.28
+          "macro_success_rate": 22.666666666666664,
+          "macro_progress_score": 49.273333333333326
         },
         "E2EWAM": {
           "success_rate": [
@@ -1020,13 +1020,13 @@
           ],
           "progress_score": [
             71.66666666666667,
-            75.0,
+            76.66666666666667,
             63.333333333333336,
             61.66666666666667,
             77.5
           ],
           "macro_success_rate": 44.66666666666667,
-          "macro_progress_score": 69.83333333333334
+          "macro_progress_score": 70.16666666666667
         }
       },
       "model_order_by_capability": [
@@ -1132,12 +1132,12 @@
           25
         ],
         [
-          35,
-          70
+          30,
+          76.66666666666667
         ],
         [
-          10,
-          51.7
+          15,
+          56.666666666666664
         ],
         [
           65.0,
@@ -1183,11 +1183,11 @@
         ],
         [
           55,
-          80
+          83.33333333333333
         ],
         [
           20,
-          63.3
+          56.666666666666664
         ],
         [
           50.0,
@@ -1233,11 +1233,11 @@
         ],
         [
           70,
-          90
+          88.33333333333333
         ],
         [
           45,
-          75
+          76.66666666666667
         ],
         [
           85.0,
@@ -1268,14 +1268,15 @@
   },
   "real_robot_provenance": {
     "source": "scripts/real-robot-results-20261111.json",
-    "revision": "2026-11-11",
+    "revision": "2026-11-29",
     "aggregation": "OOD Clothes Folding averages its three conditions before the five-capability macro average. Other capabilities have one OOD condition each.",
-    "precision": "Fruit-tea/ring PS calculated from trial scores before display rounding. Other PS values inherit published rounding.",
+    "precision": "Fruit-tea, ring, and Waste Sorting PS calculated from trial scores before display rounding. Other PS values inherit published rounding.",
     "revisions": {
       "fruit_tea": "User supplied 20 trial scores per method and condition; six-stage rubric.",
       "ring": "output/ring_visual_audit_20261111/trial_scores.csv; 20 trials per method and condition; user-approved visual audit.",
       "other_tasks": "Existing published SR/PS values retained, including their original rounding.",
-      "precision": "Fruit-tea/ring PS calculated from trial scores before display rounding. Other PS values inherit published rounding."
+      "precision": "Fruit-tea, ring, and Waste Sorting PS calculated from trial scores before display rounding. Other PS values inherit published rounding.",
+      "waste_sorting": "Rule A applied to the final state observed in each rollout. The reported π₀.₅ ID scores use the 20-trial denominator. The archived exclusion record was unavailable."
     },
     "uncertainty": "No error bars: trial counts and policy-seed uncertainty are not supplied in the draft."
   },
