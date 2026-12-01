@@ -335,7 +335,7 @@
 }
 
 #study .slow-feature-loss-weights {
-  --slow-equal-weight-fill: 52%;
+  --slow-equal-weight-fill: calc(100% / 3);
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
