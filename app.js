@@ -57,8 +57,18 @@ affiliations.forEach((affiliation, index) => {
 project.resources.forEach(resource => {
   const el = document.createElement(resource.url ? 'a' : 'span');
   el.textContent = resource.label;
-  if (resource.url) el.href = resource.url;
-  else {
+  if (resource.url) {
+    el.href = resource.url;
+    if (resource.icon) {
+      const icon = document.createElement('img');
+      icon.src = resource.icon;
+      icon.alt = '';
+      icon.width = 17;
+      icon.height = 17;
+      el.prepend(icon);
+    }
+    if (resource.ariaLabel) el.setAttribute('aria-label', resource.ariaLabel);
+  } else {
     el.className = 'unavailable';
     const status = document.createElement('small');
     status.textContent = 'SOON';

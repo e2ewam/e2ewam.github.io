@@ -228,7 +228,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr);
   align-items: center;
-  width: min(100%, 304px);
+  width: min(100%, 480px);
   gap: 10px;
   margin-top: 10px;
 }
