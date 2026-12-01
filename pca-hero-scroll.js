@@ -1,84 +1,140 @@
-import { mountPcaPlayer } from './pca-hero-player.js?v=20261201-restab';
+import { mountPcaPlayer } from './pca-hero-player.js?v=20261201-arm-switch';
 
 const hero = document.querySelector('#top.pca-hero');
-const runway = hero.closest('.pca-hero-runway');
 const stage = hero.querySelector('.pca-stage--hero');
-const next = hero.querySelector('.pca-hero-next');
-const motionButton = hero.querySelector('#motion-toggle');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const introRoot = document.documentElement;
-const player = mountPcaPlayer(stage);
+const finalSplit = 43;
+const player = mountPcaPlayer(stage, { initialSplit: reducedMotion.matches ? finalSplit : 100 });
 const { video } = player;
+
 for (const clip of stage.querySelectorAll('video')) {
-  clip.defaultPlaybackRate = 1.35;
+  clip.defaultPlaybackRate = 2.25;
   clip.playbackRate = clip.defaultPlaybackRate;
 }
-let phase = 'intro';
-const canRevealVideo = () => !introRoot.classList.contains('intro-pending') || introRoot.classList.contains('intro-handoff');
-let introReady = canRevealVideo();
-let active = false;
-let scheduledScene = 0;
 
-function updatePhase() {
-  scheduledScene = 0;
-  const bounds = runway.getBoundingClientRect();
-  const offset = Math.max(0, -bounds.top);
-  const handoffDistance = Math.min(108, hero.offsetHeight * .14);
-  const nextPhase = !introReady && offset < handoffDistance ? 'intro'
-    : offset >= handoffDistance ? 'background' : 'interactive';
-  const wasActive = active;
-  active = nextPhase !== 'intro' && bounds.bottom > 0 && bounds.top < innerHeight && !document.hidden;
+const originalHold = 1450;
+const revealDuration = 2350;
+const latentHold = 620;
+const returnDuration = 1400;
+const fullLatentAt = originalHold + revealDuration;
+const returnAt = fullLatentAt + latentHold;
+const settleAt = returnAt + returnDuration;
 
-  if (phase !== nextPhase) {
-    phase = nextPhase;
-    hero.dataset.pcaPhase = phase;
-    const interactive = phase === 'interactive';
-    stage.inert = !interactive;
-    player.setInteractive(interactive);
-    if (phase === 'background') player.setSplit(50);
+// Times in the source clip, so the reveal follows the arm at any playback rate.
+const leftArmStarts = 35.55;
+const rightLatentClearedAt = 36.9;
+const leftLatentSettledAt = 39.2;
+const rightArmApproachesFaucet = 73.1;
+const leftLatentClearedAt = 74.45;
+const rightLatentSettledAt = 76.25;
+
+let sweepFrame = 0;
+let elapsed = 0;
+let previousFrame;
+let inView = !('IntersectionObserver' in window);
+const introFinished = () => !introRoot.classList.contains('intro-pending');
+
+function stopSweep() {
+  if (sweepFrame) cancelAnimationFrame(sweepFrame);
+  sweepFrame = 0;
+  previousFrame = undefined;
+}
+
+function smoothstep(progress) {
+  return progress * progress * (3 - 2 * progress);
+}
+
+function switchLatentSide(time, from, to, start, clear, end) {
+  const retreating = time < clear;
+  const side = retreating ? from : to;
+  const edge = side === 'left' ? 0 : 100;
+  const progress = retreating
+    ? 1 - smoothstep((time - start) / (clear - start))
+    : smoothstep((time - clear) / (end - clear));
+  hero.dataset.pcaSweep = `${side}-${retreating ? 'retreating' : 'revealing'}`;
+  player.setSplit(edge + (finalSplit - edge) * progress, { side, redraw: false });
+  return true;
+}
+
+function updateArmSweep() {
+  const time = video.currentTime;
+  if (time >= leftArmStarts && time < leftLatentSettledAt) {
+    return switchLatentSide(time, 'right', 'left', leftArmStarts, rightLatentClearedAt, leftLatentSettledAt);
   }
-  if (wasActive !== active) player.setActive(active);
-  updateMotionButton();
+  if (time >= rightArmApproachesFaucet && time < rightLatentSettledAt) {
+    return switchLatentSide(time, 'left', 'right', rightArmApproachesFaucet, leftLatentClearedAt, rightLatentSettledAt);
+  }
+  const showLeft = time >= leftLatentSettledAt && time < rightArmApproachesFaucet;
+  const phase = showLeft ? 'left' : 'centered';
+  if (hero.dataset.pcaSweep !== phase) {
+    hero.dataset.pcaSweep = phase;
+    player.setSplit(finalSplit, { side: showLeft ? 'left' : 'right' });
+  }
+  return false;
 }
 
-function queuePhase() {
-  if (!scheduledScene) scheduledScene = requestAnimationFrame(updatePhase);
+function animateSweep(now) {
+  sweepFrame = 0;
+  if (previousFrame !== undefined) elapsed += now - previousFrame;
+  previousFrame = now;
+  if (elapsed < originalHold) {
+    hero.dataset.pcaSweep = 'original';
+  } else if (elapsed < fullLatentAt) {
+    hero.dataset.pcaSweep = 'revealing';
+    player.setSplit(100 * (1 - smoothstep((elapsed - originalHold) / revealDuration)), { redraw: false });
+  } else if (elapsed < returnAt) {
+    hero.dataset.pcaSweep = 'latent';
+    player.setSplit(0, { redraw: false });
+  } else if (elapsed < settleAt) {
+    hero.dataset.pcaSweep = 'settling';
+    player.setSplit(finalSplit * smoothstep((elapsed - returnAt) / returnDuration), { redraw: false });
+  } else if (!updateArmSweep()) {
+    previousFrame = undefined;
+    return;
+  }
+  sweepFrame = requestAnimationFrame(animateSweep);
 }
 
-function updateMotionButton() {
-  motionButton.textContent = video.paused ? 'Play background ▶' : 'Pause background Ⅱ';
-  motionButton.setAttribute('aria-pressed', String(video.paused));
+function syncSweep() {
+  if (reducedMotion.matches) {
+    stopSweep();
+    elapsed = settleAt;
+    hero.dataset.pcaSweep = 'centered';
+    player.setSplit(finalSplit, { side: 'right' });
+    return;
+  }
+  if (video.paused || video.seeking || video.readyState < 2 || !inView || document.hidden || !introFinished()) {
+    stopSweep();
+  } else if (!sweepFrame && (elapsed < settleAt || updateArmSweep())) {
+    sweepFrame = requestAnimationFrame(animateSweep);
+  }
 }
 
-if (!introReady) {
+function syncHero() {
+  const revealed = introFinished() || introRoot.classList.contains('intro-handoff');
+  if (revealed) hero.dataset.pcaPhase = 'background';
+  player.setActive(revealed && inView && !document.hidden);
+  syncSweep();
+}
+
+if (!introFinished()) {
   const opening = new MutationObserver(() => {
-    if (!canRevealVideo()) return;
-    opening.disconnect();
-    introReady = true;
-    queuePhase();
+    syncHero();
+    if (introFinished()) opening.disconnect();
   });
   opening.observe(introRoot, { attributeFilter: ['class'] });
 }
 
-next.addEventListener('click', event => {
-  if (phase !== 'interactive') return;
-  event.preventDefault();
-  const start = runway.getBoundingClientRect().top + scrollY;
-  const travel = runway.offsetHeight - hero.offsetHeight;
-  window.scrollTo({ top: start + travel * .42, behavior: reduced.matches ? 'instant' : 'smooth' });
-});
-
-for (const link of document.querySelectorAll('a[href="#top"]')) {
-  link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });
-  });
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncHero();
+  }).observe(hero);
 }
 
-motionButton.addEventListener('click', player.togglePlayback);
-for (const event of ['play', 'playing', 'pause']) video.addEventListener(event, updateMotionButton);
-for (const event of ['scroll', 'resize', 'pageshow']) window.addEventListener(event, queuePhase, { passive: true });
-document.addEventListener('visibilitychange', updatePhase);
-reduced.addEventListener('change', updateMotionButton);
-updatePhase();
+for (const event of ['playing', 'pause', 'timeupdate', 'seeked']) video.addEventListener(event, syncSweep);
+video.addEventListener('waiting', stopSweep);
+document.addEventListener('visibilitychange', syncHero);
+reducedMotion.addEventListener('change', syncSweep);
+syncHero();

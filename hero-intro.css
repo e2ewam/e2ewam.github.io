@@ -9,12 +9,13 @@
 .intro-lockup{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 40px);font-size:clamp(27px,5vw,68px);font-weight:500;line-height:1.14;letter-spacing:normal}
 .intro-pending .intro-lockup{visibility:hidden}
 .intro-lettered .intro-lockup{visibility:visible}
-.hero-intro--pca .intro-lockup{flex-direction:row;gap:.32em;font-size:clamp(25px,6vw,68px)}
+.hero-intro--pca{color:#192a36}
 .intro-word{display:block;position:relative;white-space:nowrap;transform-origin:0 0;font-optical-sizing:none}
 .intro-slicing .intro-composed{visibility:hidden}
 .intro-fragment{position:absolute;inset:0;opacity:0}
 /* The words move from the paper curtain onto the darker video title. */
 .hero-intro>.intro-word{animation:intro-title-ink 1.2s step-end forwards}
+.hero-intro--pca>.intro-word{animation:none}
 @keyframes intro-title-ink{to{color:var(--paper);text-shadow:var(--video-text-shadow)}}
 .intro-plural{position:absolute;left:100%;top:0;opacity:0;font-optical-sizing:auto}
 .intro-pending #project-title{visibility:hidden}

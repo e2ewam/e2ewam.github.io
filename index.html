@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en" data-theme="paper">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models"><meta name="theme-color" content="#FCFCFC"><title>Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models</title><link rel="icon" href="assets/favicon.svg"><link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="theme.css?v=20261105-heading-alignment"><link rel="stylesheet" href="theme-palettes.css?v=20261118-web"><script src="theme-options.js?v=20261118-web"></script><script src="appearance.js?v=20261118-web"></script><link rel="stylesheet" href="style.css?v=20261130-compact-video-wall-2"><link rel="stylesheet" href="results.css?v=20261119-ood-only"><link rel="stylesheet" href="interaction-robot.css?v=20261119-results-motion"><link rel="stylesheet" href="study.css?v=20261118-web"><link rel="stylesheet" href="rollouts.css?v=20261124-video-grade"><script defer src="config.js?v=20261201-arxiv"></script><script defer src="app.js?v=20261102-model-intro"></script><script defer src="video-tone-data.js?v=20261124-home-robo"></script><script defer src="video-tone.js?v=20261124-home-robo"></script><script defer src="rollouts-data.js?v=20261124-sharing"></script><script defer src="rollouts.js?v=20261124-sharing"></script>
-<script defer src="interaction-preview.js?v=20261129-robotwin-bubbles"></script><script defer src="interaction-robot.js?v=20261123-pretrain-6382"></script><script defer src="results-nav.js?v=20261102-interactive"></script><link rel="stylesheet" href="hero-intro.css?v=20261201-short-handoff"><script src="hero-intro.js?v=20261201-short-handoff"></script><script defer src="recipe-explorer.js?v=20261120-recipe"></script><link rel="stylesheet" href="recipe-explorer.css?v=20261120-recipe"><link rel="stylesheet" href="paper-figures.css?v=20261121-encoder-axis">
+<script defer src="interaction-preview.js?v=20261129-robotwin-bubbles"></script><script defer src="interaction-robot.js?v=20261123-pretrain-6382"></script><script defer src="results-nav.js?v=20261102-interactive"></script><link rel="stylesheet" href="hero-intro.css?v=20261201-title-on-video"><script src="hero-intro.js?v=20261201-title-on-video"></script><script defer src="recipe-explorer.js?v=20261120-recipe"></script><link rel="stylesheet" href="recipe-explorer.css?v=20261120-recipe"><link rel="stylesheet" href="paper-figures.css?v=20261121-encoder-axis">
 <link rel="stylesheet" href="chapters.css?v=20261119-manipulation">
 <script defer src="chapters.js?v=20261120-static-scaling"></script>
 <link rel="stylesheet" href="bar-growth.css?v=20261120-vertical">
 <script defer src="bar-growth.js?v=20261120-vertical"></script>
 <script defer src="scaling-motion.js?v=20261123-fit"></script>
 <link rel="stylesheet" href="project-film.css">
-<link rel="stylesheet" href="pca-hero-player.css">
-<script type="module" src="pca-hero-scroll.js?v=20261201-latent-space"></script>
+<link rel="stylesheet" href="pca-hero-player.css?v=20261201-arm-switch">
+<script type="module" src="pca-hero-scroll.js?v=20261201-arm-switch"></script>
 <link rel="stylesheet" href="physical-probing.css">
 <script defer src="project-film.js"></script>
 <link rel="stylesheet" href="story-layout.css?v=20261128-gaussian-motion">
@@ -20,14 +20,14 @@
 <link rel="stylesheet" href="slow-feature-study.css?v=20261201-weight-tracks">
 <link rel="stylesheet" href="recipe-results-preview.css">
 <script defer src="story-motion.js?v=20261128-gaussian-motion"></script>
-<link rel="stylesheet" href="pca-hero.css?v=20261201-latent-space">
+<link rel="stylesheet" href="pca-hero.css?v=20261201-arm-switch">
 </head>
 <body class="story-layout">
 <div id="hero-intro" class="hero-intro hero-intro--pca" aria-hidden="true">
   <div class="hero-intro-curtain"></div>
   <div class="intro-lockup">
     <span class="intro-word" data-intro-word="end">End-to-end</span>
-    <span class="intro-word" data-intro-word="short">WAM</span>
+    <span class="intro-word" data-intro-word="model">World Action Model<span class="intro-plural">s</span></span>
   </div>
 </div>
 <!-- Display-only adjustment: preserve the original MP4; recover existing board contrast. -->
@@ -50,35 +50,21 @@
 <a class="skip" href="#top">Skip to project</a>
 <header class="nav"><a class="brand" href="#top" aria-label="Project home">E2EWAM</a><nav aria-label="Main navigation"><a href="#results">Results ↓</a></nav></header>
 <main>
-<div class="pca-hero-runway">
 <section class="hero pca-hero" id="top" data-pca-phase="intro" aria-labelledby="project-title">
 <div class="pca-hero-visual">
-  <div class="pca-stage pca-stage--hero" aria-label="Original and PCA video comparison" inert>
+  <div class="pca-stage pca-stage--hero">
     <div class="pca-posters" aria-hidden="true">
-      <img width="1920" height="1152" src="media/pca-hero/poster_original.jpg?v=restab" alt="" fetchpriority="high">
-      <img width="1920" height="1152" class="pca-poster-right" src="media/pca-hero/poster_pca.jpg?v=restab" alt="">
+      <img width="1968" height="1152" src="media/pca-hero/poster_original_4x.jpg?v=4x" alt="" fetchpriority="high">
+      <img width="1968" height="1152" class="pca-poster-right" src="media/pca-hero/poster_pca_4x.jpg?v=4x" alt="">
     </div>
-    <div class="pca-layer" aria-hidden="true"><canvas width="1920" height="1152" class="pca-canvas" hidden></canvas></div>
+    <div class="pca-layer" aria-hidden="true"><canvas width="1968" height="1152" class="pca-canvas" hidden></canvas></div>
+    <span class="pca-label pca-label-left" aria-hidden="true">latent space</span>
     <span class="pca-label pca-label-right" aria-hidden="true">latent space</span>
-    <div class="pca-divider" role="slider" tabindex="-1" aria-label="Original and PCA split" aria-orientation="horizontal"
-         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Original 50%, PCA 50%">
-      <span class="pca-handle" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
-      </span>
-    </div>
-    <button class="pca-play" type="button" aria-label="Play" title="Play" disabled>
-      <svg class="pca-play-icon" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3.5v13L16 10Z"/></svg>
-      <svg class="pca-pause-icon" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true" hidden><path d="M5 4h3v12H5zM12 4h3v12h-3z"/></svg>
-    </button>
     <span class="pca-status" role="status" hidden></span>
   </div>
-</div><div class="hero-shade"></div>
-<div class="hero-content"><h1 id="project-title"></h1><div class="authors" id="authors"></div><div class="affiliations" id="affiliations"></div><p class="author-note" id="author-note"></p><div class="resources" id="resources"></div></div>
-<div class="hero-bottom"><span>REAL ROBOT ROLLOUTS <i></i> YAM</span><div class="hero-actions"><a href="#results">Explore results ↓</a><button id="motion-toggle" type="button" aria-pressed="false">Pause background Ⅱ</button></div></div>
-<button class="pca-hero-next pca-hero-reveal" type="button"><span data-pca-next-label="interactive">Scroll to explore ↓</span></button>
-<a class="pca-hero-next pca-hero-continue" href="#project-film"><span data-pca-next-label="background">Continue to the project ↓</span></a>
-</section>
 </div>
+<div class="hero-content"><h1 id="project-title"></h1><div class="authors" id="authors"></div><div class="affiliations" id="affiliations"></div><p class="author-note" id="author-note"></p><div class="resources" id="resources"></div></div>
+</section>
 <div class="chapter-flow">
 <nav class="chapter-nav" aria-label="Project sections">
   <ul class="wrap">

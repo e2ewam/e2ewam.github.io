@@ -183,6 +183,9 @@
       const hold = 350;
       const travel = 1450;
       const ease = 'cubic-bezier(.65,0,.25,1)';
+      const pcaBackground = overlay.classList.contains('hero-intro--pca');
+      const openingInk = getComputedStyle(overlay).color;
+      if (pcaBackground) root.classList.add('intro-handoff');
       measured.forEach(({source, start, end, font}) => {
         // Relocate the original opening words, rather than crossfading two separate titles.
         overlay.append(source);
@@ -194,6 +197,14 @@
           {transform:`translate(${start.left-end.left}px,${start.top-end.top}px) scale(${start.width/end.width},${start.height/end.height})`},
           {transform:'translate(0,0) scale(1)'}
         ], {delay:hold, duration:travel, easing:ease});
+        if (pcaBackground) {
+          animate(source, [
+            {color:openingInk, offset:0},
+            {color:openingInk, offset:.56},
+            {color:font.color, offset:.62},
+            {color:font.color, offset:1}
+          ], {delay:hold, duration:travel});
+        }
       });
       overlay.querySelector('.intro-lockup').remove();
       animate(overlay.querySelector('.intro-plural'), [{opacity:0}, {opacity:1}],

@@ -16,13 +16,13 @@ function makeVideo(className, file, poster) {
 export function createFallback(container, mediaUrl) {
   const master = makeVideo(
     'pca-fallback-original',
-    mediaUrl('original_3x_crop.mp4'),
-    mediaUrl('poster_original.jpg'),
+    mediaUrl('original_4x_crop.mp4'),
+    mediaUrl('poster_original_4x.jpg'),
   );
   const follower = makeVideo(
     'pca-fallback-pca',
-    mediaUrl('pca_3x_H10_W1.4.mp4'),
-    mediaUrl('poster_pca.jpg'),
+    mediaUrl('pca_4x_H10_W2.0.mp4'),
+    mediaUrl('poster_pca_4x.jpg'),
   );
   master.loop = true;
   container.append(master, follower);

@@ -1,15 +1,15 @@
-import { createFallback } from './pca-hero-fallback.js';
-import { createWebGLRenderer } from './pca-hero-webgl.js';
+import { createFallback } from './pca-hero-fallback.js?v=20261201-4x';
+import { createWebGLRenderer } from './pca-hero-webgl.js?v=20261201-left-arm';
 
 const FPS = 30;
 const MOBILE_BREAKPOINT = '(max-width: 640px)';
 const MEDIA_BASE = new URL('./media/pca-hero/', import.meta.url);
-const DESKTOP_SOURCE = 'stacked_3x_H10_W1.4.mp4';
-const MOBILE_SOURCE = 'stacked-mobile.mp4';
+const DESKTOP_SOURCE = 'stacked_4x_H10_W2.0-web.mp4';
+const MOBILE_SOURCE = 'stacked-mobile-4x.mp4';
 
 function mediaUrl(name) {
   const url = new URL(name, MEDIA_BASE);
-  url.searchParams.set('v', '20261201-restab');
+  url.searchParams.set('v', '20261201-arm-switch');
   return url.href;
 }
 
@@ -21,13 +21,13 @@ function createDecoder(container) {
   video.loop = true;
   video.playsInline = true;
   video.preload = 'metadata';
-  video.poster = mediaUrl('poster-stacked.jpg');
+  video.poster = mediaUrl('poster-stacked-4x.jpg');
   video.setAttribute('aria-hidden', 'true');
   container.prepend(video);
   return video;
 }
 
-export function mountPcaPlayer(stage) {
+export function mountPcaPlayer(stage, { initialSplit = 50 } = {}) {
   const layer = stage.querySelector('.pca-layer');
   const canvas = stage.querySelector('canvas');
   const divider = stage.querySelector('[role="slider"]');
@@ -47,6 +47,7 @@ export function mountPcaPlayer(stage) {
   const video = canComposite ? createDecoder(layer) : createFallback(layer, mediaUrl);
 
   let split = 50;
+  let latentSide = 'right';
   let active = false;
   let interactive = false;
   let inView = !('IntersectionObserver' in window);
@@ -70,11 +71,12 @@ export function mountPcaPlayer(stage) {
     const { width, height } = canvas;
     const sourceHeight = video.videoHeight / 2;
     const x = Math.round(width * split / 100);
+    const latentOnLeft = latentSide === 'left';
     if (webgl) {
-      if (!webgl.draw(video, x)) return;
+      if (!webgl.draw(video, x, latentOnLeft)) return;
     } else {
-      if (x > 0) drawLayer(0, 0, x, true);
-      if (x < width) drawLayer(sourceHeight, x, width - x, false);
+      if (x > 0) drawLayer(latentOnLeft ? sourceHeight : 0, 0, x, !latentOnLeft);
+      if (x < width) drawLayer(latentOnLeft ? 0 : sourceHeight, x, width - x, latentOnLeft);
     }
     canvas.hidden = false;
 
@@ -127,16 +129,19 @@ export function mountPcaPlayer(stage) {
     }
   }
 
-  function setSplit(percent) {
+  function setSplit(percent, { redraw = true, side = latentSide } = {}) {
     if (!Number.isFinite(percent)) return;
     split = Math.min(100, Math.max(0, percent));
+    latentSide = side;
     const integer = Math.round(split);
+    const original = latentSide === 'left' ? 100 - integer : integer;
     stage.style.setProperty('--split', `${split}%`);
+    stage.dataset.latentSide = latentSide;
     stage.dataset.edge = split < 5 ? 'left' : split > 95 ? 'right' : '';
-    divider.setAttribute('aria-valuenow', integer);
-    divider.setAttribute('aria-valuetext', `Original ${integer}%, PCA ${100 - integer}%`);
+    divider?.setAttribute('aria-valuenow', integer);
+    divider?.setAttribute('aria-valuetext', `Original ${original}%, PCA ${100 - original}%`);
     updateLabels();
-    if (!canvas.hidden) drawFrame();
+    if (redraw && !canvas.hidden) drawFrame();
   }
 
   function splitAt(clientX) {
@@ -145,7 +150,8 @@ export function mountPcaPlayer(stage) {
   }
 
   function setInteractive(value) {
-    interactive = Boolean(value);
+    interactive = Boolean(value && divider && playButton);
+    if (!divider || !playButton) return;
     divider.tabIndex = interactive ? 0 : -1;
     divider.setAttribute('aria-disabled', String(!interactive));
     playButton.disabled = !interactive;
@@ -183,7 +189,7 @@ export function mountPcaPlayer(stage) {
     stage.addEventListener(event, () => { drag = null; });
   }
 
-  divider.addEventListener('keydown', event => {
+  divider?.addEventListener('keydown', event => {
     if (!interactive) return;
     const step = event.shiftKey ? 10 : 2;
     switch (event.key) {
@@ -197,6 +203,7 @@ export function mountPcaPlayer(stage) {
   });
 
   function updateButton() {
+    if (!playButton) return;
     const paused = video.paused;
     const action = paused ? 'Play' : 'Pause';
     playButton.setAttribute('aria-label', action);
@@ -269,7 +276,7 @@ export function mountPcaPlayer(stage) {
     updateButton();
   });
   video.addEventListener('loadeddata', () => { if (status) status.hidden = true; });
-  playButton.addEventListener('click', () => { if (interactive) togglePlayback(); });
+  playButton?.addEventListener('click', () => { if (interactive) togglePlayback(); });
 
   if ('ResizeObserver' in window) new ResizeObserver(updateLabels).observe(stage);
   else window.addEventListener('resize', updateLabels);
@@ -283,7 +290,7 @@ export function mountPcaPlayer(stage) {
   document.addEventListener('visibilitychange', updatePlayback);
   narrowViewport.addEventListener('change', loadSource);
 
-  setSplit(50);
+  setSplit(initialSplit);
   setInteractive(false);
   loadSource();
   updateButton();

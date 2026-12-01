@@ -31,6 +31,10 @@
 
 .pca-poster-right, .pca-fallback-pca { clip-path: inset(0 0 0 var(--split)); }
 
+.pca-stage[data-latent-side="left"] :is(.pca-poster-right, .pca-fallback-pca) {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
 .pca-decoder {
   position: absolute;
   width: 1px;

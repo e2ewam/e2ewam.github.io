@@ -90,7 +90,7 @@ export function createWebGLRenderer(canvas) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  function draw(video, x) {
+  function draw(video, x, latentOnLeft) {
     const { videoWidth, videoHeight, readyState } = video;
     if (readyState < 2 || !videoWidth || !videoHeight || gl.isContextLost()) return false;
     const width = gl.drawingBufferWidth;
@@ -100,8 +100,8 @@ export function createWebGLRenderer(canvas) {
     gl.uniform2f(canvasSize, width, height);
     gl.uniform2f(videoSize, videoWidth, videoHeight);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
-    if (split > 0) paint(0, split, height, 0, gl.LINEAR);
-    if (split < width) paint(split, width - split, height, 0.5, gl.NEAREST);
+    if (split > 0) paint(0, split, height, latentOnLeft ? 0.5 : 0, latentOnLeft ? gl.NEAREST : gl.LINEAR);
+    if (split < width) paint(split, width - split, height, latentOnLeft ? 0 : 0.5, latentOnLeft ? gl.LINEAR : gl.NEAREST);
     return true;
   }
 
