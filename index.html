@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="bar-growth.css?v=20261120-vertical">
 <script defer src="bar-growth.js?v=20261120-vertical"></script>
 <script defer src="scaling-motion.js?v=20261123-fit"></script>
-<link rel="stylesheet" href="project-film.css?v=20261201-video-overview">
+<link rel="stylesheet" href="project-film.css?v=20261201-film-under-hero">
 <link rel="stylesheet" href="pca-hero-player.css?v=20261201-arm-switch">
 <script type="module" src="pca-hero-scroll.js?v=20261201-arm-switch"></script>
 <link rel="stylesheet" href="physical-probing.css">
@@ -66,6 +66,20 @@
 <div class="hero-content"><h1 id="project-title"></h1><div class="authors" id="authors"></div><div class="affiliations" id="affiliations"></div><p class="author-note" id="author-note"></p><div class="resources" id="resources"></div></div>
 </section>
 <div class="chapter-flow">
+<section class="project-film project-film--overview wrap" id="project-film" aria-label="E2EWAM project video">
+  <div class="project-film-player">
+    <video controls playsinline preload="none" width="1920" height="1080"
+           aria-label="E2EWAM project video" poster="media/promo/e2ewam-poster.jpg">
+      <source src="media/promo/e2ewam.mp4?v=87" type="video/mp4">
+      <a href="media/promo/e2ewam.mp4?v=87">Download the project video</a>
+    </video>
+    <button class="project-film-play" type="button" aria-label="Play the project video" hidden>
+      <img src="media/promo/e2ewam-poster.jpg" alt="" width="1280" height="720" decoding="async">
+      <span class="project-film-play-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
+
 <nav class="chapter-nav" aria-label="Project sections">
   <ul class="wrap">
     <li><a href="#project-film">Video</a></li>
@@ -79,23 +93,6 @@
     <li><a href="#probing">Probing</a></li>
   </ul>
 </nav>
-
-<section class="project-film project-film--overview wrap" id="project-film" aria-labelledby="project-film-title">
-  <div class="project-film-label">
-    <h2 id="project-film-title">Video Overview</h2>
-  </div>
-  <div class="project-film-player">
-    <video controls playsinline preload="none" width="1920" height="1080"
-           aria-labelledby="project-film-title" poster="media/promo/e2ewam-poster.jpg">
-      <source src="media/promo/e2ewam.mp4?v=87" type="video/mp4">
-      <a href="media/promo/e2ewam.mp4?v=87">Download the project video</a>
-    </video>
-    <button class="project-film-play" type="button" aria-label="Play the project video" hidden>
-      <img src="media/promo/e2ewam-poster.jpg" alt="" width="1280" height="720" decoding="async">
-      <span class="project-film-play-icon" aria-hidden="true"></span>
-    </button>
-  </div>
-</section>
 
 <section class="research-overview wrap" id="research-question" aria-labelledby="research-question-title">
   <h2 class="section-title" id="research-question-title">Existing WAMs inherit frozen visual latents</h2>
