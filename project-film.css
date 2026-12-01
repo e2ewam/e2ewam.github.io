@@ -73,3 +73,10 @@
     gap: 12px;
   }
 }
+
+.chapter-flow > #project-film.project-film--overview {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 20px);
+  width: min(680px, calc(100% - 2 * var(--chapter-gutter)));
+  text-align: center;
+}
