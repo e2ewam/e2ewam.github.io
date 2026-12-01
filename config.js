@@ -47,7 +47,7 @@ window.PROJECT = {
   "resources": [
     {
       "label": "Paper",
-      "url": null
+      "url": "https://arxiv.org/abs/2611.41351"
     },
     {
       "label": "Code",
