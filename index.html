@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="recipe-study-story.css?v=20261201-action-loss">
 <link rel="stylesheet" href="research-overview.css?v=20261201-policy-heading">
 <link rel="stylesheet" href="recipe-visual-objectives.css">
-<link rel="stylesheet" href="slow-feature-study.css?v=20261201-weight-tracks">
+<link rel="stylesheet" href="slow-feature-study.css?v=20261201-spectral-dct">
 <link rel="stylesheet" href="recipe-results-preview.css">
 <script defer src="story-motion.js?v=20261128-gaussian-motion"></script>
 <link rel="stylesheet" href="pca-hero.css?v=20261201-arm-switch">
@@ -604,67 +604,69 @@
         <h6><span class="slow-feature-panel-label">Method</span> Temporal spectral loss</h6>
         <ol class="slow-feature-spectral-steps">
           <li>
-            <strong>Decompose prediction errors across frames</strong>
-            <div class="slow-feature-frequency">
-              <figure class="slow-feature-frequency-chart">
-                <figcaption>Time domain</figcaption>
-                <svg viewBox="0 0 124 65" role="img" aria-labelledby="slow-feature-time-plot">
-                  <title id="slow-feature-time-plot">Illustrative prediction errors across six future frames</title>
-                  <path class="slow-feature-frequency-axis" d="M7 5V48H118"/>
-                  <polyline class="slow-feature-frequency-signal" points="10,28 30,19 50,35 70,15 90,24 110,33"/>
-                  <g class="slow-feature-frequency-points">
-                    <circle cx="10" cy="28" r="2.5"/><circle cx="30" cy="19" r="2.5"/>
-                    <circle cx="50" cy="35" r="2.5"/><circle cx="70" cy="15" r="2.5"/>
-                    <circle cx="90" cy="24" r="2.5"/><circle cx="110" cy="33" r="2.5"/>
-                  </g>
-                  <text x="64" y="62" text-anchor="middle">Future frames</text>
-                </svg>
-              </figure>
-              <div class="slow-feature-frequency-arrow">
-                <span>Temporal DCT</span>
-                <span aria-hidden="true">⟶</span>
-              </div>
-              <figure class="slow-feature-frequency-chart">
-                <figcaption>Frequency domain</figcaption>
-                <svg viewBox="0 0 124 65" overflow="visible" role="img" aria-labelledby="slow-feature-spectrum-plot">
-                  <title id="slow-feature-spectrum-plot">The magnitude of the constant DCT coefficient and five time-varying coefficients</title>
-                  <path class="slow-feature-frequency-axis" d="M7 5V48H118"/>
-                  <rect class="slow-feature-static" x="13" y="8" width="13" height="40" rx="1"/>
-                  <g class="slow-feature-dynamic">
-                    <rect x="32" y="46.7" width="12" height="1.3" rx=".65"/><rect x="50" y="44" width="12" height="4" rx="1"/>
-                    <rect x="68" y="42" width="12" height="6" rx="1"/><rect x="86" y="42.7" width="12" height="5.3" rx="1"/>
-                    <rect x="104" y="38.9" width="12" height="9.1" rx="1"/>
-                  </g>
-                  <text class="slow-feature-static slow-feature-spectrum-label" x="19.5" y="62" text-anchor="middle">Time-invariant</text>
-                  <text class="slow-feature-dynamic slow-feature-spectrum-label" x="92" y="62" text-anchor="middle">Time-varying</text>
-                </svg>
-              </figure>
-            </div>
+            <strong>Transform prediction errors into the frequency domain</strong>
+            <svg class="slow-feature-frequency" viewBox="0 61 960 149" role="img"
+              aria-labelledby="slow-feature-dct-title">
+              <title id="slow-feature-dct-title">Temporal DCT converts prediction errors across future frames into frequency components, from static to dynamic.</title>
+              <defs>
+                <linearGradient id="slow-feature-frequency-gradient" gradientUnits="userSpaceOnUse"
+                  x1="584" y1="112" x2="896" y2="112">
+                  <stop class="slow-feature-static" offset="8%"/>
+                  <stop class="slow-feature-dynamic" offset="68%"/>
+                </linearGradient>
+              </defs>
+              <g>
+                <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                  d="M64 112H364M80 106v12m54-12v12m54-12v12m54-12v12m54-12v12m54-12v12"/>
+                <path fill="currentColor" d="M364 106l12 6-12 6z"/>
+                <g text-anchor="middle">
+                  <text x="80" y="151">t₁</text>
+                  <text x="134" y="151">t₂</text>
+                  <text x="188" y="151">t₃</text>
+                  <text x="242" y="151">t₄</text>
+                  <text x="296" y="151">t₅</text>
+                  <text x="350" y="151">t₆</text>
+                  <text class="slow-feature-axis-caption" x="220" y="195">Time domain</text>
+                </g>
+              </g>
+              <g>
+                <text class="slow-feature-dct-label" x="480" y="88" text-anchor="middle">DCT</text>
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6" d="M432 112h83"/>
+                <path fill="currentColor" d="M511 102l19 10-19 10z"/>
+              </g>
+              <g text-anchor="middle">
+                <path fill="none" stroke="url(#slow-feature-frequency-gradient)" stroke-linecap="round"
+                  stroke-width="5.4" d="M584 112H882"/>
+                <path class="slow-feature-dynamic" fill="currentColor" d="M881 103l15 9-15 9z"/>
+                <text class="slow-feature-static" x="584" y="151">static</text>
+                <text class="slow-feature-dynamic" x="896" y="151">dynamic</text>
+                <text class="slow-feature-axis-caption" x="740" y="195">Frequency domain</text>
+              </g>
+            </svg>
           </li>
-          <li class="slow-feature-spectral-weight" data-story-sequence>
+          <li>
             <strong>Upweight <span class="slow-feature-dynamic">time-varying errors</span></strong>
-            <div class="slow-feature-loss-weights" role="img"
-              aria-label="During upweighting, the time-varying term gains weight while the time-invariant term stays fixed.">
-              <span class="slow-feature-static">Time-invariant</span>
-              <span class="slow-feature-weight-track slow-feature-static"><span></span></span>
-              <span class="slow-feature-dynamic">Time-varying</span>
-              <span class="slow-feature-weight-track slow-feature-dynamic slow-feature-weight-emphasis"><span></span></span>
+            <div class="slow-feature-loss-figure">
+              <math class="slow-feature-loss" display="block"
+                aria-label="The temporal spectral loss adds a constant-error term and a time-varying error term. The time-varying term receives more weight.">
+                <msub><mi mathvariant="normal">L</mi><mtext>spec</mtext></msub><mo>=</mo><mi>𝔼</mi><mo maxsize="2.4em">[</mo>
+                <mrow class="slow-feature-static">
+                  <msub><mi>ω</mi><mn>0</mn></msub>
+                  <msubsup><mrow><mo>‖</mo><msub><mover accent="true"><mi>𝐄</mi><mo>~</mo></mover><mn>0</mn></msub><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
+                </mrow>
+                <mo>+</mo>
+                <mrow class="slow-feature-dynamic">
+                  <munder><mo>∑</mo><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></munder>
+                  <msub><mi>ω</mi><mi>k</mi></msub>
+                  <msubsup><mrow><mo>‖</mo><msub><mover accent="true"><mi>𝐄</mi><mo>~</mo></mover><mi>k</mi></msub><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
+                </mrow>
+                <mo maxsize="2.4em">]</mo>
+              </math>
+              <span class="slow-feature-upweight-note slow-feature-dynamic" aria-hidden="true">
+                <svg viewBox="0 0 12 14" focusable="false"><path d="M6 12V2m-4 4 4-4 4 4"/></svg>
+                Upweight
+              </span>
             </div>
-            <math class="slow-feature-loss" display="block"
-              aria-label="The temporal spectral loss adds a constant-error term and a time-varying error term. The time-varying term receives more weight.">
-              <msub><mi>ℒ</mi><mtext>spec</mtext></msub><mo>=</mo><mi>𝔼</mi><mo maxsize="2.4em">[</mo>
-              <mrow class="slow-feature-static">
-                <msub><mi>ω</mi><mn>0</mn></msub>
-                <msubsup><mrow><mo>‖</mo><msub><mover accent="true"><mi>𝐄</mi><mo>~</mo></mover><mn>0</mn></msub><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
-              </mrow>
-              <mo>+</mo>
-              <mrow class="slow-feature-dynamic">
-                <munder><mo>∑</mo><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></munder>
-                <msub><mi>ω</mi><mi>k</mi></msub>
-                <msubsup><mrow><mo>‖</mo><msub><mover accent="true"><mi>𝐄</mi><mo>~</mo></mover><mi>k</mi></msub><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
-              </mrow>
-              <mo maxsize="2.4em">]</mo>
-            </math>
           </li>
         </ol>
       </div>
