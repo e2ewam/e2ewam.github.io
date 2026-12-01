@@ -14,7 +14,7 @@
 <script defer src="project-film.js"></script>
 <link rel="stylesheet" href="story-layout.css?v=20261128-gaussian-motion">
 <link rel="stylesheet" href="recipe-overview.css?v=20261130-large-topics">
-<link rel="stylesheet" href="recipe-study-story.css?v=20261130">
+<link rel="stylesheet" href="recipe-study-story.css?v=20261201-action-loss">
 <link rel="stylesheet" href="research-overview.css?v=20261201-policy-heading">
 <link rel="stylesheet" href="recipe-visual-objectives.css">
 <link rel="stylesheet" href="slow-feature-study.css?v=20261201-weight-tracks">
@@ -268,21 +268,92 @@
         <text x="49.5" y="53" text-anchor="middle" dominant-baseline="central">Encoder</text>
       </g>
       <g id="action-stacked-expert">
-        <rect x="117" y="3" width="29" height="62" rx="5" fill="#f6ebe5" stroke="#c8a38e" stroke-width=".8"/>
-        <text x="131.5" y="34" text-anchor="middle" dominant-baseline="central">A</text>
+        <rect x="117" y="3" width="24" height="62" rx="5" fill="#f6ebe5" stroke="#c8a38e" stroke-width=".8"/>
+        <text x="129" y="34" text-anchor="middle" dominant-baseline="central">A</text>
       </g>
       <g id="action-single-expert">
-        <rect x="117" y="3" width="29" height="24" rx="5" fill="#f6ebe5" stroke="#c8a38e" stroke-width=".8"/>
-        <text x="131.5" y="15" text-anchor="middle" dominant-baseline="central">A</text>
+        <rect x="117" y="3" width="24" height="24" rx="5" fill="#f6ebe5" stroke="#c8a38e" stroke-width=".8"/>
+        <text x="129" y="15" text-anchor="middle" dominant-baseline="central">A</text>
       </g>
     </defs>
   </svg>
+  <figure class="action-study-model">
+    <svg viewBox="0 0 420 282" role="img" aria-labelledby="action-model-title action-model-desc">
+      <title id="action-model-title">Visual and action supervision</title>
+      <desc id="action-model-desc">The encoder and predictor both feed the action expert. Visual loss compares predicted latents with EMA target latents. Action loss compares the action expert's predictions with ground-truth actions.</desc>
+      <defs>
+        <rect id="action-model-latent-sheet" width="54" height="32" rx="4"/>
+        <marker id="action-model-context-arrow" viewBox="0 0 6 6" markerWidth="5" markerHeight="5" refX="5" refY="3" orient="auto">
+          <path d="M0 0 6 3 0 6Z" fill="#78959f"/>
+        </marker>
+      </defs>
+      <g class="action-model-caption">
+        <text x="62" y="17">Target latents</text>
+        <text x="213" y="17">Predicted latents</text>
+      </g>
+      <g class="action-model-target">
+        <use href="#action-model-latent-sheet" x="29" y="39"/>
+        <use href="#action-model-latent-sheet" x="32" y="36"/>
+        <use href="#action-model-latent-sheet" x="35" y="33"/>
+        <rect x="8" y="190" width="108" height="34" rx="7"/>
+      </g>
+      <g class="action-model-predictor">
+        <use href="#action-model-latent-sheet" x="180" y="39"/>
+        <use href="#action-model-latent-sheet" x="183" y="36"/>
+        <use href="#action-model-latent-sheet" x="186" y="33"/>
+        <rect x="157" y="108" width="112" height="34" rx="7"/>
+      </g>
+      <g class="action-model-context">
+        <path d="M62 186V76"/>
+        <path d="M213 104V76"/>
+        <path d="M62 252V229"/>
+        <path class="action-model-ema" d="M152 207H121"/>
+      </g>
+      <path class="action-model-loss" d="M95 50H105 M161 50H176"/>
+      <g class="action-model-caption">
+        <text class="action-model-small" x="133" y="54">Visual loss</text>
+        <text class="action-model-small" x="136" y="199">EMA</text>
+        <text x="62" y="271">Future frames</text>
+        <text x="213" y="271">Current frame</text>
+      </g>
+      <path class="action-model-action-loss-line" d="M351 39V62"/>
+      <g class="action-model-ground-truth">
+        <circle cx="335" cy="33" r="6"/>
+        <circle cx="351" cy="33" r="6"/>
+        <circle cx="367" cy="33" r="6"/>
+      </g>
+      <g class="action-model-predicted">
+        <circle cx="335" cy="68" r="6"/>
+        <circle cx="351" cy="68" r="6"/>
+        <circle cx="367" cy="68" r="6"/>
+      </g>
+      <g class="action-model-caption action-model-small">
+        <text x="323" y="37" text-anchor="end">Ground truth</text>
+        <text x="323" y="72" text-anchor="end">Predicted</text>
+        <text class="action-model-action-loss-label" x="360" y="54" text-anchor="start">Action loss</text>
+      </g>
+      <rect class="action-model-encoder" x="157" y="190" width="112" height="34" rx="7"/>
+      <rect class="action-model-expert" x="319" y="116" width="64" height="100" rx="7"/>
+      <g class="action-model-module">
+        <text x="62" y="212">EMA target</text>
+        <text x="213" y="130">Predictor</text>
+        <text x="213" y="212">Encoder</text>
+        <text x="351" y="162"><tspan x="351">Action</tspan><tspan x="351" dy="18">expert</tspan></text>
+      </g>
+      <path class="action-forward" d="M213 252V229"/>
+      <path class="action-forward" d="M213 186V147"/>
+      <path class="action-forward" d="M274 125H313"/>
+      <path class="action-forward" d="M274 207H313"/>
+      <path class="action-forward" d="M351 111V79"/>
+    </svg>
+  </figure>
+  <div class="action-study-variants">
   <section class="action-route-group" aria-labelledby="action-inputs-title">
     <header class="action-route-header">
       <h5 id="action-inputs-title">Forward pass</h5>
       <p class="action-route-key"><span aria-hidden="true">A</span> Action expert</p>
     </header>
-    <p class="action-route-lead">We investigate which representations the action expert should condition on.</p>
+    <p class="action-route-lead">How do the world model’s representations inform action decisions?</p>
     <div class="action-route-grid action-route-inputs">
       <figure class="action-route">
         <svg viewBox="0 0 152 68" role="img" aria-label="The encoder feeds the predictor. Only the predictor feeds the action expert.">
@@ -321,7 +392,7 @@
     <header class="action-route-header">
       <h5 id="action-gradients-title">Backward pass</h5>
     </header>
-    <p class="action-route-lead">We investigate how action supervision shapes the learned representations.</p>
+    <p class="action-route-lead">How does action supervision shape the learned representations?</p>
     <div class="action-route-grid action-route-gradients">
       <figure class="action-route">
         <svg viewBox="0 0 152 68" role="img" aria-label="Action loss updates the action expert alone.">
@@ -363,6 +434,7 @@
       </figure>
     </div>
   </section>
+  </div>
 </div></div><section id="result-study-action" class="recipe-preview-chart" aria-label="Integrating Action Supervision results"><h4 class="recipe-results-title">Success rate (%)</h4><div class="recipe-result-view" id="result-study-action-comparison" data-result-panel="comparison" role="group" aria-label="Comparison"><div class="encoder-comparisons recipe-results-pair"><figure class="encoder-panel recipe-result-figure" data-series="libero"><svg viewBox="0 0 329 312" role="img" aria-label="LIBERO, ID. Success-rate axis from 60 to 100 percent. Visual loss removed, 71.95%. Visual loss stops before encoder, 73.55%. Action-only, 88.10%. Action–predictor, 93.15%. Indirect joint, 93.20%. Full joint, 93.25%. Selected variant."><rect class="encoder-plot-area" x="14" y="45" width="278" height="194"/><text class="encoder-protocol" x="153" y="28">LIBERO · ID</text><path class="encoder-gridline" d="M14 239H292"/><text class="encoder-tick" x="299" y="243">60</text><path class="encoder-gridline" d="M14 190.5H292"/><text class="encoder-tick" x="299" y="194.5">70</text><path class="encoder-gridline" d="M14 142H292"/><text class="encoder-tick" x="299" y="146">80</text><path class="encoder-gridline" d="M14 93.5H292"/><text class="encoder-tick" x="299" y="97.5">90</text><path class="encoder-gridline" d="M14 45H292"/><text class="encoder-tick" x="299" y="49">100</text><path class="recipe-result-group-line" d="M18 293H102.667"/><text class="recipe-result-group-label" x="60.3333" y="306">Visual loss</text><g class="recipe-result-variant series-vae"><title>Visual loss removed, 71.95%.</title><rect class="encoder-bar" x="19.7917" y="181.04" width="34.75" height="57.96"/><text class="encoder-value encoder-value-inside" transform="translate(37.1667 186.04) rotate(-90)" text-anchor="end" y="5">71.95</text><text class="recipe-result-label"><tspan x="37.1667" y="255">No visual</tspan><tspan x="37.1667" y="268">loss</tspan></text></g><g class="recipe-result-variant series-vjepa"><title>Visual loss stops before encoder, 73.55%.</title><rect class="encoder-bar" x="66.125" y="173.28" width="34.75" height="65.72"/><text class="encoder-value encoder-value-inside" transform="translate(83.5 178.28) rotate(-90)" text-anchor="end" y="5">73.55</text><text class="recipe-result-label"><tspan x="83.5" y="255">Stop</tspan><tspan x="83.5" y="268">before</tspan><tspan x="83.5" y="281">encoder</tspan></text></g><path class="recipe-result-group-line" d="M110.667 293H288"/><text class="recipe-result-group-label" x="199.333" y="306">Action gradients</text><path class="recipe-result-divider" d="M106.667 45V239"/><g class="recipe-result-variant series-dino"><title>Action-only, 88.10%.</title><rect class="encoder-bar" x="112.458" y="102.72" width="34.75" height="136.28"/><text class="encoder-value encoder-value-inside" transform="translate(129.833 107.72) rotate(-90)" text-anchor="end" y="5">88.10</text><text class="recipe-result-label"><tspan x="129.833" y="255">Action</tspan><tspan x="129.833" y="268">only</tspan></text></g><g class="recipe-result-variant series-vae"><title>Action–predictor, 93.15%.</title><rect class="encoder-bar" x="158.792" y="78.22" width="34.75" height="160.78"/><text class="encoder-value encoder-value-inside" transform="translate(176.167 83.22) rotate(-90)" text-anchor="end" y="5">93.15</text><text class="recipe-result-label"><tspan x="176.167" y="255">Action–</tspan><tspan x="176.167" y="268">predictor</tspan></text></g><g class="recipe-result-variant series-vjepa"><title>Indirect joint, 93.20%.</title><rect class="encoder-bar" x="205.125" y="77.98" width="34.75" height="161.02"/><text class="encoder-value encoder-value-inside" transform="translate(222.5 82.98) rotate(-90)" text-anchor="end" y="5">93.20</text><text class="recipe-result-label"><tspan x="222.5" y="255">Indirect</tspan><tspan x="222.5" y="268">joint</tspan></text></g><g class="recipe-result-variant series-ours"><title>Full joint, 93.25%. Selected variant.</title><rect class="encoder-bar" x="251.458" y="77.74" width="34.75" height="161.26"/><text class="encoder-value encoder-value-inside" transform="translate(268.833 82.74) rotate(-90)" text-anchor="end" y="5">93.25</text><text class="recipe-result-label"><tspan x="268.833" y="255">Full</tspan><tspan x="268.833" y="268">joint</tspan></text></g><path class="encoder-axis" d="M14 239H292 M292 45V239"/><path class="recipe-result-break" d="M288 238l8 -4 M288 243l8 -4"/></svg></figure><figure class="encoder-panel recipe-result-figure" data-series="plus"><svg viewBox="0 0 329 312" role="img" aria-label="LIBERO-Plus, OOD. Success-rate axis from 0 to 30 percent. Visual loss removed, 2.09%. Visual loss stops before encoder, 3.56%. Action-only, 15.03%. Action–predictor, 22.52%. Indirect joint, 24.80%. Full joint, 26.65%. Selected variant."><rect class="encoder-plot-area" x="14" y="45" width="278" height="194"/><text class="encoder-protocol" x="153" y="28">LIBERO-Plus · OOD</text><path class="encoder-gridline" d="M14 239H292"/><text class="encoder-tick" x="299" y="243">0</text><path class="encoder-gridline" d="M14 174.333H292"/><text class="encoder-tick" x="299" y="178.333">10</text><path class="encoder-gridline" d="M14 109.667H292"/><text class="encoder-tick" x="299" y="113.667">20</text><path class="encoder-gridline" d="M14 45H292"/><text class="encoder-tick" x="299" y="49">30</text><path class="recipe-result-group-line" d="M18 293H102.667"/><text class="recipe-result-group-label" x="60.3333" y="306">Visual loss</text><g class="recipe-result-variant series-vae"><title>Visual loss removed, 2.09%.</title><rect class="encoder-bar" x="19.7917" y="225.48" width="34.75" height="13.52"/><text class="encoder-value" transform="translate(37.1667 220.48) rotate(-90)" text-anchor="start" y="5">2.09</text><text class="recipe-result-label"><tspan x="37.1667" y="255">No visual</tspan><tspan x="37.1667" y="268">loss</tspan></text></g><g class="recipe-result-variant series-vjepa"><title>Visual loss stops before encoder, 3.56%.</title><rect class="encoder-bar" x="66.125" y="215.98" width="34.75" height="23.02"/><text class="encoder-value" transform="translate(83.5 210.98) rotate(-90)" text-anchor="start" y="5">3.56</text><text class="recipe-result-label"><tspan x="83.5" y="255">Stop</tspan><tspan x="83.5" y="268">before</tspan><tspan x="83.5" y="281">encoder</tspan></text></g><path class="recipe-result-group-line" d="M110.667 293H288"/><text class="recipe-result-group-label" x="199.333" y="306">Action gradients</text><path class="recipe-result-divider" d="M106.667 45V239"/><g class="recipe-result-variant series-dino"><title>Action-only, 15.03%.</title><rect class="encoder-bar" x="112.458" y="141.81" width="34.75" height="97.19"/><text class="encoder-value encoder-value-inside" transform="translate(129.833 146.81) rotate(-90)" text-anchor="end" y="5">15.03</text><text class="recipe-result-label"><tspan x="129.833" y="255">Action</tspan><tspan x="129.833" y="268">only</tspan></text></g><g class="recipe-result-variant series-vae"><title>Action–predictor, 22.52%.</title><rect class="encoder-bar" x="158.792" y="93.37" width="34.75" height="145.63"/><text class="encoder-value encoder-value-inside" transform="translate(176.167 98.37) rotate(-90)" text-anchor="end" y="5">22.52</text><text class="recipe-result-label"><tspan x="176.167" y="255">Action–</tspan><tspan x="176.167" y="268">predictor</tspan></text></g><g class="recipe-result-variant series-vjepa"><title>Indirect joint, 24.80%.</title><rect class="encoder-bar" x="205.125" y="78.63" width="34.75" height="160.37"/><text class="encoder-value encoder-value-inside" transform="translate(222.5 83.63) rotate(-90)" text-anchor="end" y="5">24.80</text><text class="recipe-result-label"><tspan x="222.5" y="255">Indirect</tspan><tspan x="222.5" y="268">joint</tspan></text></g><g class="recipe-result-variant series-ours"><title>Full joint, 26.65%. Selected variant.</title><rect class="encoder-bar" x="251.458" y="66.66" width="34.75" height="172.34"/><text class="encoder-value encoder-value-inside" transform="translate(268.833 71.66) rotate(-90)" text-anchor="end" y="5">26.65</text><text class="recipe-result-label"><tspan x="268.833" y="255">Full</tspan><tspan x="268.833" y="268">joint</tspan></text></g><path class="encoder-axis" d="M14 239H292 M292 45V239"/></svg></figure></div></div><p class="recipe-choice-note"><strong>Our choice</strong> Joint conditioning and full action gradients</p></section></section><section class="recipe-step-panel" id="study-targets" role="region" aria-labelledby="heading-study-targets" tabindex="-1" hidden><h3 id="heading-study-targets" class="recipe-detail-title">Designing the Visual Supervision Objective</h3><p class="story-panel-intro">Most WAMs inherit future-frame prediction from video generation, while visual representation learning often uses self-supervised objectives. We compare both under the same action supervision.</p><div class="recipe-evidence story-evidence"><!-- Figure 4 in the v33 manuscript, page 6. The four diagram bodies come from the
      embedded wf_fig32_v16_surgical.pdf form, with the page backgrounds neutralized. -->
 <div class="visual-objectives">
