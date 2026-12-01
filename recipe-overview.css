@@ -21,9 +21,11 @@
 #study .recipe-overview svg { max-width: 740px; }
 
 #study .recipe-topic-diagram {
-  max-width: 275px;
+  max-width: 324px;
+  width: calc(100% + clamp(10px, 1.6vw, 20px));
+  justify-self: center;
   grid-area: diagram;
-  font-size: 18px;
+  font-size: 21px;
   overflow: hidden;
 }
 

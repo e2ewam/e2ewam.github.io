@@ -15,7 +15,7 @@
     if (finished) return;
     finished = true;
     clearTimeout(watchdog);
-    root.classList.remove('intro-pending', 'intro-running');
+    root.classList.remove('intro-pending', 'intro-running', 'intro-handoff');
     animations.forEach(animation => animation.cancel());
     document.getElementById('hero-intro')?.remove();
     listeners.forEach(([target, name, callback]) => target.removeEventListener(name, callback));
@@ -80,7 +80,9 @@
     const fragments = [];
     const words = [
       [['E', 0], ['nd'], ['-to-', 1], ['e', 2], ['nd']],
-      [['W', 3], ['orld '], ['A', 4], ['ction '], ['M', 5], ['odel']]
+      pairs[1].source.dataset.introWord === 'short'
+        ? [['W', 3], ['A', 4], ['M', 5]]
+        : [['W', 3], ['orld '], ['A', 4], ['ction '], ['M', 5], ['odel']]
     ];
     pairs.forEach(({source}, index) => {
       sliceWord(source, words[index]).forEach(slice => {
@@ -146,15 +148,32 @@
       if (finished) return;
       if (scrollY > 20 || document.hidden) return finish();
       const overlay = document.getElementById('hero-intro');
-      const pairs = ['end', 'model'].map(name => ({
+      const short = Boolean(overlay?.querySelector('[data-intro-word="short"]'));
+      const pairs = ['end', short ? 'short' : 'model'].map(name => ({
         source: overlay?.querySelector(`[data-intro-word="${name}"]`),
         target: document.querySelector(`[data-intro-target="${name}"]`)
       }));
-      if (pairs.some(pair => !pair.source || !pair.target)) return finish();
+      if (pairs.some(pair => !pair.source || (!short && !pair.target))) return finish();
 
       root.classList.add('intro-running');
       await expandName(overlay, pairs);
       if (finished) return;
+
+      if (short) {
+        const lockup = overlay.querySelector('.intro-lockup');
+        await animate(lockup, [{opacity:1}, {opacity:1}], {duration:350}).finished;
+        if (finished) return;
+        root.classList.add('intro-handoff');
+        const reveal = animate(overlay.querySelector('.hero-intro-curtain'), [{opacity:1}, {opacity:0}], {
+          duration:740, easing:'ease-in-out'
+        });
+        const dissolve = animate(lockup, [
+          {opacity:1, transform:'translate(-50%,-50%)'},
+          {opacity:0, transform:'translate(-50%,-54%) scale(.985)'}
+        ], {duration:540, easing:'ease-in-out'});
+        await Promise.all([reveal.finished, dissolve.finished]);
+        return finish();
+      }
 
       // Measure after the real title has been laid out, including its invisible plural s.
       const measured = pairs.map(({source, target}) => ({source,

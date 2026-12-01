@@ -20,6 +20,7 @@
   line-height: 1.25;
 }
 
+
 #study .slow-feature-panel-label {
   display: block;
   margin-block-end: .24em;
@@ -219,6 +220,10 @@
   vertical-align: .1em;
 }
 
+#study .slow-feature-piece .slow-feature-copy-shortcut {
+  margin-block-start: .45em;
+}
+
 #study .slow-feature-piece .slow-feature-bias {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr);
@@ -261,18 +266,63 @@
 
 #study .slow-feature-frequency {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto max-content;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(7px, 1.5vw, 18px);
+  gap: clamp(5px, 1.2vw, 15px);
   max-width: 390px;
   margin-top: .58em;
   line-height: 1.35;
 }
 
-#study .slow-feature-frequency-arrow,
-#study .slow-feature-frequency-output { display: grid; }
+#study .slow-feature-frequency-chart {
+  display: grid;
+  gap: .2em;
+  margin: 0;
+}
+
+#study .slow-feature-frequency-chart figcaption {
+  color: var(--slow-static);
+  font-size: .84em;
+  font-weight: 650;
+  text-align: center;
+}
+
+#study .slow-feature-frequency-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#study .slow-feature-frequency-chart :is(text, rect, .slow-feature-frequency-points) {
+  fill: currentColor;
+}
+
+#study .slow-feature-frequency-chart text {
+  font: 12px var(--font-sans, system-ui);
+}
+
+#study .slow-feature-frequency-chart .slow-feature-spectrum-label {
+  font-size: 9.5px;
+}
+
+#study .slow-feature-frequency-axis {
+  fill: none;
+  stroke: #a8b7bd;
+  stroke-width: 1;
+}
+
+#study .slow-feature-frequency-signal {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 #study .slow-feature-frequency-arrow {
+  display: grid;
+  align-self: start;
+  margin-block-start: 1.88em;
   color: var(--slow-muted);
   font-size: .83em;
   text-align: center;
@@ -284,12 +334,33 @@
   line-height: 1;
 }
 
-#study .slow-feature-frequency-output b {
-  margin-bottom: .18em;
-  color: var(--slow-static);
+#study .slow-feature-loss-weights {
+  --slow-equal-weight-fill: 52%;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: .3em .65em;
+  max-width: 390px;
+  margin-block: .5em;
+  font-size: .88em;
 }
 
-#study .slow-feature-frequency-sum { white-space: nowrap; }
+#study .slow-feature-weight-track {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: #e8edef;
+}
+
+#study .slow-feature-weight-track > span {
+  display: block;
+  width: var(--slow-equal-weight-fill);
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+}
+
+#study .slow-feature-weight-emphasis > span { width: 86%; }
 
 #study .slow-feature-loss {
   margin-block: .36em 0;
@@ -367,11 +438,15 @@
     animation: slow-feature-dissolve .75s 1.45s both;
   }
 
-  #study .slow-feature-scene.is-playing .slow-feature-spectral-weight {
-    animation: slow-feature-reveal .48s 1.93s both;
+  #study .slow-feature-spectral-weight.is-playing .slow-feature-weight-emphasis > span {
+    animation: slow-feature-upweight .72s 1.3s ease-out both;
   }
 
-  #study .slow-feature-scene.is-paused * { animation-play-state: paused; }
+  #study .slow-feature-scene.is-paused :is(.slow-feature-late, .slow-feature-early-overlay,
+    .slow-feature-trace, .slow-feature-problem, .slow-feature-remedy, .slow-feature-mask-overlay),
+  #study .slow-feature-spectral-weight.is-paused .slow-feature-weight-emphasis > span {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes slow-feature-reveal {
@@ -387,6 +462,10 @@
 @keyframes slow-feature-chart {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes slow-feature-upweight {
+  from { width: var(--slow-equal-weight-fill); }
 }
 
 @keyframes slow-feature-slide {

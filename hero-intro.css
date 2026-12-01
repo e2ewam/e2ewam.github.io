@@ -1,4 +1,4 @@
-/* E2EWAM unfolds into its full name, then becomes part of the paper title. */
+/* The opening wordmark unfolds before the homepage is revealed. */
 .hero-intro{display:none}
 .intro-pending .hero-intro{display:block;position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--ink)}
 .hero-intro-curtain{position:absolute;inset:0;background:var(--paper)}
@@ -9,6 +9,7 @@
 .intro-lockup{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 40px);font-size:clamp(27px,5vw,68px);font-weight:500;line-height:1.14;letter-spacing:normal}
 .intro-pending .intro-lockup{visibility:hidden}
 .intro-lettered .intro-lockup{visibility:visible}
+.hero-intro--pca .intro-lockup{flex-direction:row;gap:.32em;font-size:clamp(25px,6vw,68px)}
 .intro-word{display:block;position:relative;white-space:nowrap;transform-origin:0 0;font-optical-sizing:none}
 .intro-slicing .intro-composed{visibility:hidden}
 .intro-fragment{position:absolute;inset:0;opacity:0}

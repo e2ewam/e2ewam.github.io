@@ -1,30 +1,33 @@
 <!doctype html>
 <html lang="en" data-theme="paper">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models"><meta name="theme-color" content="#FCFCFC"><title>Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models</title><link rel="icon" href="assets/favicon.svg"><link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="theme.css?v=20261105-heading-alignment"><link rel="stylesheet" href="theme-palettes.css?v=20261118-web"><script src="theme-options.js?v=20261118-web"></script><script src="appearance.js?v=20261118-web"></script><link rel="stylesheet" href="style.css?v=20261130-compact-video-wall-2"><link rel="stylesheet" href="results.css?v=20261119-ood-only"><link rel="stylesheet" href="interaction-robot.css?v=20261119-results-motion"><link rel="stylesheet" href="study.css?v=20261118-web"><link rel="stylesheet" href="rollouts.css?v=20261124-video-grade"><script defer src="config.js?v=20261128-hero-rigid-stabilization"></script><script defer src="app.js?v=20261102-model-intro"></script><script defer src="video-tone-data.js?v=20261124-home-robo"></script><script defer src="video-tone.js?v=20261124-home-robo"></script><script defer src="hero-motion.js?v=20261128-single-hero"></script><script defer src="rollouts-data.js?v=20261124-sharing"></script><script defer src="rollouts.js?v=20261124-sharing"></script>
-<script defer src="interaction-preview.js?v=20261129-robotwin-bubbles"></script><script defer src="interaction-robot.js?v=20261123-pretrain-6382"></script><script defer src="results-nav.js?v=20261102-interactive"></script><link rel="stylesheet" href="hero-intro.css?v=20261119-steady"><script src="hero-intro.js?v=20261119-steady"></script><script defer src="recipe-explorer.js?v=20261120-recipe"></script><link rel="stylesheet" href="recipe-explorer.css?v=20261120-recipe"><link rel="stylesheet" href="paper-figures.css?v=20261121-encoder-axis">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models"><meta name="theme-color" content="#FCFCFC"><title>Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models</title><link rel="icon" href="assets/favicon.svg"><link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="theme.css?v=20261105-heading-alignment"><link rel="stylesheet" href="theme-palettes.css?v=20261118-web"><script src="theme-options.js?v=20261118-web"></script><script src="appearance.js?v=20261118-web"></script><link rel="stylesheet" href="style.css?v=20261130-compact-video-wall-2"><link rel="stylesheet" href="results.css?v=20261119-ood-only"><link rel="stylesheet" href="interaction-robot.css?v=20261119-results-motion"><link rel="stylesheet" href="study.css?v=20261118-web"><link rel="stylesheet" href="rollouts.css?v=20261124-video-grade"><script defer src="config.js?v=20261128-hero-rigid-stabilization"></script><script defer src="app.js?v=20261102-model-intro"></script><script defer src="video-tone-data.js?v=20261124-home-robo"></script><script defer src="video-tone.js?v=20261124-home-robo"></script><script defer src="rollouts-data.js?v=20261124-sharing"></script><script defer src="rollouts.js?v=20261124-sharing"></script>
+<script defer src="interaction-preview.js?v=20261129-robotwin-bubbles"></script><script defer src="interaction-robot.js?v=20261123-pretrain-6382"></script><script defer src="results-nav.js?v=20261102-interactive"></script><link rel="stylesheet" href="hero-intro.css?v=20261201-short-handoff"><script src="hero-intro.js?v=20261201-short-handoff"></script><script defer src="recipe-explorer.js?v=20261120-recipe"></script><link rel="stylesheet" href="recipe-explorer.css?v=20261120-recipe"><link rel="stylesheet" href="paper-figures.css?v=20261121-encoder-axis">
 <link rel="stylesheet" href="chapters.css?v=20261119-manipulation">
 <script defer src="chapters.js?v=20261120-static-scaling"></script>
 <link rel="stylesheet" href="bar-growth.css?v=20261120-vertical">
 <script defer src="bar-growth.js?v=20261120-vertical"></script>
 <script defer src="scaling-motion.js?v=20261123-fit"></script>
 <link rel="stylesheet" href="project-film.css">
+<link rel="stylesheet" href="pca-hero-player.css">
+<link rel="stylesheet" href="pca-hero.css?v=20261201-restab">
+<script type="module" src="pca-hero-scroll.js?v=20261201-restab"></script>
 <link rel="stylesheet" href="physical-probing.css">
 <script defer src="project-film.js"></script>
 <link rel="stylesheet" href="story-layout.css?v=20261128-gaussian-motion">
-<link rel="stylesheet" href="recipe-overview.css?v=20261130-label-alignment">
+<link rel="stylesheet" href="recipe-overview.css?v=20261130-large-topics">
 <link rel="stylesheet" href="recipe-study-story.css?v=20261130">
-<link rel="stylesheet" href="research-overview.css?v=20261130-examples">
+<link rel="stylesheet" href="research-overview.css?v=20261201-policy-heading">
 <link rel="stylesheet" href="recipe-visual-objectives.css">
-<link rel="stylesheet" href="slow-feature-study.css?v=20261130-paper-terms">
+<link rel="stylesheet" href="slow-feature-study.css?v=20261130-single-upweight">
 <link rel="stylesheet" href="recipe-results-preview.css">
 <script defer src="story-motion.js?v=20261128-gaussian-motion"></script>
 </head>
 <body class="story-layout">
-<div id="hero-intro" class="hero-intro" aria-hidden="true">
+<div id="hero-intro" class="hero-intro hero-intro--pca" aria-hidden="true">
   <div class="hero-intro-curtain"></div>
   <div class="intro-lockup">
     <span class="intro-word" data-intro-word="end">End-to-end</span>
-    <span class="intro-word" data-intro-word="model">World Action Model<span class="intro-plural">s</span></span>
+    <span class="intro-word" data-intro-word="short">WAM</span>
   </div>
 </div>
 <!-- Display-only adjustment: preserve the original MP4; recover existing board contrast. -->
@@ -47,11 +50,35 @@
 <a class="skip" href="#top">Skip to project</a>
 <header class="nav"><a class="brand" href="#top" aria-label="Project home">E2EWAM</a><nav aria-label="Main navigation"><a href="#results">Results ↓</a></nav></header>
 <main>
-<section class="hero" id="top" aria-labelledby="project-title">
-<div class="video-wall" aria-hidden="true"></div><div class="hero-shade"></div>
+<div class="pca-hero-runway">
+<section class="hero pca-hero" id="top" data-pca-phase="intro" aria-labelledby="project-title">
+<div class="pca-hero-visual">
+  <div class="pca-stage pca-stage--hero" aria-label="Original and PCA video comparison" inert>
+    <div class="pca-posters" aria-hidden="true">
+      <img width="1920" height="1152" src="media/pca-hero/poster_original.jpg?v=restab" alt="" fetchpriority="high">
+      <img width="1920" height="1152" class="pca-poster-right" src="media/pca-hero/poster_pca.jpg?v=restab" alt="">
+    </div>
+    <div class="pca-layer" aria-hidden="true"><canvas width="1920" height="1152" class="pca-canvas" hidden></canvas></div>
+    <span class="pca-label pca-label-left" aria-hidden="true">Original · Brightened</span>
+    <span class="pca-label pca-label-right" aria-hidden="true">PCA · E2EWAM encoder</span>
+    <div class="pca-divider" role="slider" tabindex="-1" aria-label="Original and PCA split" aria-orientation="horizontal"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Original 50%, PCA 50%">
+      <span class="pca-handle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </span>
+    </div>
+    <button class="pca-play" type="button" aria-label="Play" title="Play" disabled>
+      <svg class="pca-play-icon" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3.5v13L16 10Z"/></svg>
+      <svg class="pca-pause-icon" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true" hidden><path d="M5 4h3v12H5zM12 4h3v12h-3z"/></svg>
+    </button>
+    <span class="pca-status" role="status" hidden></span>
+  </div>
+</div><div class="hero-shade"></div>
 <div class="hero-content"><h1 id="project-title"></h1><div class="authors" id="authors"></div><div class="affiliations" id="affiliations"></div><p class="author-note" id="author-note"></p><div class="resources" id="resources"></div></div>
 <div class="hero-bottom"><span>REAL ROBOT ROLLOUTS <i></i> YAM</span><div class="hero-actions"><a href="#results">Explore results ↓</a><button id="motion-toggle" type="button" aria-pressed="false">Pause background Ⅱ</button></div></div>
+<a class="pca-hero-next" href="#project-film"><span data-pca-next-label="interactive">Scroll to explore ↓</span><span data-pca-next-label="background">Continue to the project ↓</span></a>
 </section>
+</div>
 <div class="chapter-flow">
 <nav class="chapter-nav" aria-label="Project sections">
   <ul class="wrap">
@@ -70,13 +97,13 @@
 <section class="project-film wrap" id="project-film" aria-labelledby="project-film-title">
   <div class="project-film-label">
     <h2 id="project-film-title">Project video</h2>
-    <time datetime="PT3M1.700S">3:02</time>
+    <time datetime="PT2M54.1S">2:54</time>
   </div>
   <div class="project-film-player">
     <video controls playsinline preload="none" width="1920" height="1080"
            aria-labelledby="project-film-title" poster="media/promo/e2ewam-poster.jpg">
-      <source src="media/promo/e2ewam.mp4?v=72" type="video/mp4">
-      <a href="media/promo/e2ewam.mp4?v=72">Download the project video</a>
+      <source src="media/promo/e2ewam.mp4?v=77" type="video/mp4">
+      <a href="media/promo/e2ewam.mp4?v=77">Download the project video</a>
     </video>
     <button class="project-film-play" type="button" aria-label="Play the project video" hidden>
       <img src="media/promo/e2ewam-poster.jpg" alt="" width="1280" height="720" decoding="async">
@@ -86,11 +113,8 @@
 </section>
 
 <section class="research-overview wrap" id="research-question" aria-labelledby="research-question-title">
-  <h2 class="section-title" id="research-question-title">Visual latents for action and future prediction</h2>
-  <p class="research-overview-lead">Most WAMs inherit frozen latents from pixel VAEs or general vision encoders, which are optimized independently of action.</p>
-
-  <div class="research-overview-compare">
-    <svg class="research-overview-defs" width="0" height="0" aria-hidden="true">
+  <h2 class="section-title" id="research-question-title">How existing WAMs use pretrained visual latents</h2>
+  <svg class="research-overview-defs" width="0" height="0" aria-hidden="true">
       <symbol id="research-arrow" viewBox="0 0 20 12">
         <path d="M1 6h14m-4-4 5 4-5 4"/>
       </symbol>
@@ -100,93 +124,69 @@
       <symbol id="research-snowflake" viewBox="0 0 20 20">
         <path d="M10 2v16m-3-14 3 2 3-2M7 16l3-2 3 2M3 6l14 8M3.5 9l3-1-.5-3m8 10-.5-3 3-1M3 14l14-8M3.5 11l3 1-.5 3m8-10-.5 3 3 1"/>
       </symbol>
-      <symbol id="research-flame" viewBox="0 0 20 20">
-        <path d="M11.2 1.5c.3 3.8 4.7 5 4.7 10.2a5.9 5.9 0 0 1-11.8 0c0-2.8 1.7-5.1 3.9-7-.5 2.4.7 3.3 1.5 3.4 1.1-1.3 1.7-3.9 1.7-6.6Z"/>
-      </symbol>
     </svg>
 
-    <div class="research-overview-path">
-      <h3 class="research-path-heading">Pretrain the encoder separately</h3>
+  <div class="research-overview-stages">
+    <div class="research-stage">
+      <header class="research-stage-heading">
+        <span>Stage 1</span>
+        <h3>Pretrain the visual representation</h3>
+      </header>
+      <div class="research-pretraining">
+        <figure>
+          <figcaption>Video VAE</figcaption>
+          <div class="research-pretraining-example" role="img" aria-label="A video VAE maps the observation to a compact latent representation and reconstructs it in pixel space.">
+            <img src="assets/overview/folding-observation.webp" width="80" height="61" alt="">
+            <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
+            <div class="research-pretraining-stage">
+              <span class="research-latent-stack research-latent-stack-compress" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="research-module research-encoder">Encoder</span>
+              <span class="research-latent-stack research-latent-stack-expand" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
+            <img src="assets/overview/folding-reconstruction.webp" width="80" height="61" alt="">
+          </div>
+          <p>Reconstruct pixels</p>
+        </figure>
+        <figure>
+          <figcaption>Foundation vision encoder <span>DINOv3</span></figcaption>
+          <div class="research-pretraining-example" role="img" aria-label="DINOv3 illustrates a foundation vision encoder mapping an observation to general visual features.">
+            <img src="assets/overview/folding-observation.webp" width="80" height="61" alt="">
+            <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
+            <div class="research-pretraining-stage">
+              <span class="research-latent-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="research-module research-encoder">Encoder</span>
+              <span class="research-latent-output" aria-hidden="true"></span>
+            </div>
+            <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
+            <img src="assets/overview/folding-ssl-features.webp" width="80" height="61" alt="">
+          </div>
+          <p>Learn general visual features</p>
+        </figure>
+      </div>
+    </div>
+    <div class="research-stage research-stage-policy">
+      <header class="research-stage-heading">
+        <span>Stage 2</span>
+        <h3>Policy training: Inherit the <span class="research-frozen-term">frozen<svg class="research-title-snowflake research-frozen" aria-hidden="true"><use href="#research-snowflake"/></svg></span> latent space</h3>
+        <p class="research-path-note">The latent space can be misaligned with the manipulation task.</p>
+      </header>
       <div class="research-wam-block">
-        <div class="research-pretraining">
-          <figure aria-label="The video VAE encodes the observation and reconstructs it with a decoder.">
-            <figcaption>Video VAE</figcaption>
-            <div class="research-pretraining-example">
-              <img src="assets/overview/folding-observation.webp" width="38" height="29" alt="Input observation">
-              <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
-              <svg class="research-pretrained-encoder" viewBox="0 0 36 29" aria-hidden="true">
-                <rect x="6" y="1" width="5" height="27" rx="2.5"/>
-                <rect x="15.5" y="5" width="5" height="19" rx="2.5"/>
-                <rect x="25" y="9" width="5" height="11" rx="2.5"/>
-              </svg>
-              <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
-              <img src="assets/overview/folding-reconstruction.webp" width="38" height="29" alt="Reconstructed pixels">
-              <span class="research-pretrained-label">Encoder</span>
-            </div>
-          </figure>
-          <figure>
-            <figcaption>Self-supervised</figcaption>
-            <div class="research-pretraining-example">
-              <img src="assets/overview/folding-observation.webp" width="38" height="29" alt="Input observation">
-              <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
-              <svg class="research-pretrained-encoder" viewBox="0 0 36 29" aria-hidden="true">
-                <rect x="6" y="1" width="5" height="27" rx="2.5"/>
-                <rect x="15.5" y="1" width="5" height="27" rx="2.5"/>
-                <rect x="25" y="1" width="5" height="27" rx="2.5"/>
-              </svg>
-              <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
-              <img src="assets/overview/folding-ssl-features.webp" width="38" height="29" alt="General visual features">
-              <span class="research-pretrained-label">Encoder</span>
-            </div>
-          </figure>
-        </div>
-        <div class="research-transfer" aria-hidden="true">
-          <svg viewBox="0 0 10 36"><path d="M5 0v35m-3-4 3 4 3-4"/></svg>
-        </div>
-        <div class="research-wam" role="img" aria-label="A video VAE or a self-supervised encoder is pretrained separately. Its weights are transferred to a frozen WAM encoder, which supplies visual latents for prediction and action.">
+        <div class="research-wam" role="img" aria-label="The world action model inherits a frozen latent space. The world predictor and action policy use it to produce future latents and actions.">
           <img class="research-wam-image" src="assets/overview/folding-observation.webp" width="42" height="32" alt="">
           <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
-          <div class="research-module research-encoder">Encoder
+          <div class="research-module research-encoder">Frozen encoder
             <svg class="research-encoder-state research-frozen" aria-hidden="true"><use href="#research-snowflake"/></svg>
           </div>
           <svg class="research-connector research-wam-fork" aria-hidden="true"><use href="#research-fork"/></svg>
           <div class="research-wam-outputs">
             <div class="research-wam-output">
-              <span class="research-module research-predictor">Predictor</span>
+              <span class="research-module research-predictor">World predictor</span>
               <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
               <span>Future latents</span>
             </div>
             <div class="research-wam-output">
-              <span class="research-module research-expert">Action expert</span>
-              <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
-              <span>Actions</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="research-overview-path">
-      <div>
-        <h3 class="research-path-heading">Learn latents during WAM training</h3>
-        <p class="research-path-note">Action supervision and visual prediction shape the latent space together.</p>
-      </div>
-      <div class="research-wam-block">
-        <div class="research-wam" role="img" aria-label="The encoder learns visual latents jointly with the predictor and action expert, which produce future latents and actions.">
-          <img class="research-wam-image" src="assets/overview/folding-observation.webp" width="42" height="32" alt="">
-          <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
-          <div class="research-module research-encoder">Encoder
-            <svg class="research-encoder-state research-trainable" aria-hidden="true"><use href="#research-flame"/></svg>
-          </div>
-          <svg class="research-connector research-wam-fork" aria-hidden="true"><use href="#research-fork"/></svg>
-          <div class="research-wam-outputs">
-            <div class="research-wam-output">
-              <span class="research-module research-predictor">Predictor</span>
-              <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
-              <span>Future latents</span>
-            </div>
-            <div class="research-wam-output">
-              <span class="research-module research-expert">Action expert</span>
+              <span class="research-module research-expert">Action policy</span>
               <svg class="research-connector" aria-hidden="true"><use href="#research-arrow"/></svg>
               <span>Actions</span>
             </div>
@@ -198,8 +198,14 @@
 </section>
 
 <section class="study-section wrap recipe-v2" id="study" aria-labelledby="study-title">
+<div class="research-training-transition" data-story-motion>
+  <div data-story-sequence>
+    <p class="research-training-title">We learn and scale manipulation-relevant representations <em>in-task</em>.</p>
+    <p class="research-training-note">Action supervision and future prediction shape the visual latent space during WAM training.</p>
+  </div>
+</div>
 <h2 class="section-title" id="study-title">Systematically elucidating end-to-end latent learning</h2>
-<p class="study-lead">We start with an end-to-end JEPA world model and study the design choices that lead to E2EWAM.</p>
+<p class="study-lead">We start with a JEPA world model and study how end-to-end training shapes visual representations for robot manipulation.</p>
 <div class="recipe-study-map"><figure class="recipe-overview" id="recipe-overview"><svg viewBox="0 28 645 80" role="img" aria-labelledby="recipe-map-title recipe-map-description"><title id="recipe-map-title">End-to-end world action model</title><desc id="recipe-map-description">The trainable encoder maps the current observation to a latent. The world model predicts future latents, and the action expert produces robot actions.</desc><defs>
   <marker id="recipe-map-arrow" viewBox="0 0 7 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="6" orient="auto">
     <path d="M0 0L7 4L0 8Z" fill="#496678"/>
@@ -497,6 +503,7 @@
               <span class="slow-feature-dynamic">Dynamic</span>
             </div>
             <p class="slow-feature-predictable"><span class="slow-feature-static slow-feature-swatch" aria-hidden="true"></span> Static patches are easier to predict.</p>
+            <p class="slow-feature-copy-shortcut">Copying these patches can lower the prediction loss without modeling motion.</p>
           </div>
           <img src="assets/recipe/story/static-dominance-v67.webp" width="544" height="409" loading="lazy"
             alt="Nearly static blue patches cover most of the frame, while dynamic orange patches occupy a smaller area.">
@@ -541,19 +548,50 @@
           <li>
             <strong>Decompose prediction errors across frames</strong>
             <div class="slow-feature-frequency">
-              <b>Time domain</b>
+              <figure class="slow-feature-frequency-chart">
+                <figcaption>Time domain</figcaption>
+                <svg viewBox="0 0 124 65" role="img" aria-labelledby="slow-feature-time-plot">
+                  <title id="slow-feature-time-plot">Illustrative prediction errors across six future frames</title>
+                  <path class="slow-feature-frequency-axis" d="M7 5V48H118"/>
+                  <polyline class="slow-feature-frequency-signal" points="10,28 30,19 50,35 70,15 90,24 110,33"/>
+                  <g class="slow-feature-frequency-points">
+                    <circle cx="10" cy="28" r="2.5"/><circle cx="30" cy="19" r="2.5"/>
+                    <circle cx="50" cy="35" r="2.5"/><circle cx="70" cy="15" r="2.5"/>
+                    <circle cx="90" cy="24" r="2.5"/><circle cx="110" cy="33" r="2.5"/>
+                  </g>
+                  <text x="64" y="62" text-anchor="middle">Future frames</text>
+                </svg>
+              </figure>
               <div class="slow-feature-frequency-arrow">
                 <span>Temporal DCT</span>
                 <span aria-hidden="true">⟶</span>
               </div>
-              <div class="slow-feature-frequency-output">
-                <b>Frequency domain</b>
-                <span class="slow-feature-frequency-sum"><span class="slow-feature-static">Constant</span> + <span class="slow-feature-dynamic">Time-varying</span></span>
-              </div>
+              <figure class="slow-feature-frequency-chart">
+                <figcaption>Frequency domain</figcaption>
+                <svg viewBox="0 0 124 65" role="img" aria-labelledby="slow-feature-spectrum-plot">
+                  <title id="slow-feature-spectrum-plot">The magnitude of the constant DCT coefficient and five time-varying coefficients</title>
+                  <path class="slow-feature-frequency-axis" d="M7 5V48H118"/>
+                  <rect class="slow-feature-static" x="13" y="8" width="13" height="40" rx="1"/>
+                  <g class="slow-feature-dynamic">
+                    <rect x="32" y="46.7" width="12" height="1.3" rx=".65"/><rect x="50" y="44" width="12" height="4" rx="1"/>
+                    <rect x="68" y="42" width="12" height="6" rx="1"/><rect x="86" y="42.7" width="12" height="5.3" rx="1"/>
+                    <rect x="104" y="38.9" width="12" height="9.1" rx="1"/>
+                  </g>
+                  <text class="slow-feature-static slow-feature-spectrum-label" x="30" y="62" text-anchor="middle">Time-invariant</text>
+                  <text class="slow-feature-dynamic slow-feature-spectrum-label" x="92" y="62" text-anchor="middle">Time-varying</text>
+                </svg>
+              </figure>
             </div>
           </li>
-          <li class="slow-feature-spectral-weight">
+          <li class="slow-feature-spectral-weight" data-story-sequence>
             <strong>Upweight <span class="slow-feature-dynamic">time-varying errors</span></strong>
+            <div class="slow-feature-loss-weights" role="img"
+              aria-label="During upweighting, the time-varying term gains weight while the time-invariant term stays fixed.">
+              <span class="slow-feature-static">Time-invariant</span>
+              <span class="slow-feature-weight-track slow-feature-static"><span></span></span>
+              <span class="slow-feature-dynamic">Time-varying</span>
+              <span class="slow-feature-weight-track slow-feature-dynamic slow-feature-weight-emphasis"><span></span></span>
+            </div>
             <math class="slow-feature-loss" display="block"
               aria-label="The temporal spectral loss adds a constant-error term and a time-varying error term. The time-varying term receives more weight.">
               <msub><mi>ℒ</mi><mtext>spec</mtext></msub><mo>=</mo><mi>𝔼</mi><mo maxsize="2.4em">[</mo>
@@ -562,17 +600,11 @@
                 <msubsup><mrow><mo>‖</mo><msub><mover accent="true"><mi>𝐄</mi><mo>~</mo></mover><mn>0</mn></msub><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
               </mrow>
               <mo>+</mo>
-              <munder class="slow-feature-dynamic" accentunder="false">
-                <munder accentunder="true">
-                  <mrow>
-                    <munder><mo>∑</mo><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></munder>
-                    <msub><mi>ω</mi><mi>k</mi></msub>
-                    <msubsup><mrow><mo>‖</mo><msub><mover accent="true"><mi>𝐄</mi><mo>~</mo></mover><mi>k</mi></msub><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
-                  </mrow>
-                  <mo stretchy="true">⏟</mo>
-                </munder>
-                <mtext>↑&#160;More weight</mtext>
-              </munder>
+              <mrow class="slow-feature-dynamic">
+                <munder><mo>∑</mo><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></munder>
+                <msub><mi>ω</mi><mi>k</mi></msub>
+                <msubsup><mrow><mo>‖</mo><msub><mover accent="true"><mi>𝐄</mi><mo>~</mo></mover><mi>k</mi></msub><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
+              </mrow>
               <mo maxsize="2.4em">]</mo>
             </math>
           </li>
