@@ -9,6 +9,10 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const introRoot = document.documentElement;
 const player = mountPcaPlayer(stage);
 const { video } = player;
+for (const clip of stage.querySelectorAll('video')) {
+  clip.defaultPlaybackRate = 1.35;
+  clip.playbackRate = clip.defaultPlaybackRate;
+}
 let phase = 'intro';
 const canRevealVideo = () => !introRoot.classList.contains('intro-pending') || introRoot.classList.contains('intro-handoff');
 let introReady = canRevealVideo();

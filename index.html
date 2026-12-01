@@ -9,8 +9,7 @@
 <script defer src="scaling-motion.js?v=20261123-fit"></script>
 <link rel="stylesheet" href="project-film.css">
 <link rel="stylesheet" href="pca-hero-player.css">
-<link rel="stylesheet" href="pca-hero.css?v=20261201-restab">
-<script type="module" src="pca-hero-scroll.js?v=20261201-restab"></script>
+<script type="module" src="pca-hero-scroll.js?v=20261201-latent-space"></script>
 <link rel="stylesheet" href="physical-probing.css">
 <script defer src="project-film.js"></script>
 <link rel="stylesheet" href="story-layout.css?v=20261128-gaussian-motion">
@@ -21,6 +20,7 @@
 <link rel="stylesheet" href="slow-feature-study.css?v=20261130-single-upweight">
 <link rel="stylesheet" href="recipe-results-preview.css">
 <script defer src="story-motion.js?v=20261128-gaussian-motion"></script>
+<link rel="stylesheet" href="pca-hero.css?v=20261201-latent-space">
 </head>
 <body class="story-layout">
 <div id="hero-intro" class="hero-intro hero-intro--pca" aria-hidden="true">
@@ -59,8 +59,7 @@
       <img width="1920" height="1152" class="pca-poster-right" src="media/pca-hero/poster_pca.jpg?v=restab" alt="">
     </div>
     <div class="pca-layer" aria-hidden="true"><canvas width="1920" height="1152" class="pca-canvas" hidden></canvas></div>
-    <span class="pca-label pca-label-left" aria-hidden="true">Original · Brightened</span>
-    <span class="pca-label pca-label-right" aria-hidden="true">PCA · E2EWAM encoder</span>
+    <span class="pca-label pca-label-right" aria-hidden="true">latent space</span>
     <div class="pca-divider" role="slider" tabindex="-1" aria-label="Original and PCA split" aria-orientation="horizontal"
          aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Original 50%, PCA 50%">
       <span class="pca-handle" aria-hidden="true">
@@ -76,7 +75,8 @@
 </div><div class="hero-shade"></div>
 <div class="hero-content"><h1 id="project-title"></h1><div class="authors" id="authors"></div><div class="affiliations" id="affiliations"></div><p class="author-note" id="author-note"></p><div class="resources" id="resources"></div></div>
 <div class="hero-bottom"><span>REAL ROBOT ROLLOUTS <i></i> YAM</span><div class="hero-actions"><a href="#results">Explore results ↓</a><button id="motion-toggle" type="button" aria-pressed="false">Pause background Ⅱ</button></div></div>
-<a class="pca-hero-next" href="#project-film"><span data-pca-next-label="interactive">Scroll to explore ↓</span><span data-pca-next-label="background">Continue to the project ↓</span></a>
+<button class="pca-hero-next pca-hero-reveal" type="button"><span data-pca-next-label="interactive">Scroll to explore ↓</span></button>
+<a class="pca-hero-next pca-hero-continue" href="#project-film"><span data-pca-next-label="background">Continue to the project ↓</span></a>
 </section>
 </div>
 <div class="chapter-flow">
