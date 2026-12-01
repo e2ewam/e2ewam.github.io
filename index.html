@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="bar-growth.css?v=20261120-vertical">
 <script defer src="bar-growth.js?v=20261120-vertical"></script>
 <script defer src="scaling-motion.js?v=20261123-fit"></script>
-<link rel="stylesheet" href="project-film.css">
+<link rel="stylesheet" href="project-film.css?v=20261201-film-title">
 <link rel="stylesheet" href="pca-hero-player.css?v=20261201-arm-switch">
 <script type="module" src="pca-hero-scroll.js?v=20261201-arm-switch"></script>
 <link rel="stylesheet" href="physical-probing.css">
@@ -17,10 +17,10 @@
 <link rel="stylesheet" href="recipe-study-story.css?v=20261201-action-loss">
 <link rel="stylesheet" href="research-overview.css?v=20261201-method-lead">
 <link rel="stylesheet" href="recipe-visual-objectives.css">
-<link rel="stylesheet" href="slow-feature-study.css?v=20261201-full-preview">
+<link rel="stylesheet" href="slow-feature-study.css?v=20261201-cosine-gradient">
 <link rel="stylesheet" href="recipe-results-preview.css">
 <script defer src="story-motion.js?v=20261128-gaussian-motion"></script>
-<link rel="stylesheet" href="pca-hero.css?v=20261201-arm-switch">
+<link rel="stylesheet" href="pca-hero.css?v=20261201-compact-right">
 </head>
 <body class="story-layout">
 <div id="hero-intro" class="hero-intro hero-intro--pca" aria-hidden="true">
@@ -83,7 +83,6 @@
 <section class="project-film wrap" id="project-film" aria-labelledby="project-film-title">
   <div class="project-film-label">
     <h2 id="project-film-title">Project video</h2>
-    <time datetime="PT2M55.133S">2:55</time>
   </div>
   <div class="project-film-player">
     <video controls playsinline preload="none" width="1920" height="1080"
@@ -603,43 +602,42 @@
         <h6><span class="slow-feature-panel-label">Method</span> Temporal spectral loss</h6>
         <ol class="slow-feature-spectral-steps">
           <li>
-            <strong>Transform prediction errors into the frequency domain</strong>
-            <svg class="slow-feature-frequency" viewBox="0 61 960 149" role="img"
-              aria-labelledby="slow-feature-dct-title">
-              <title id="slow-feature-dct-title">Temporal DCT converts prediction errors across future frames into frequency components, from static to dynamic.</title>
+            <strong>Transform the prediction target into the frequency domain</strong>
+            <svg class="slow-feature-frequency" viewBox="0 23 960 187" role="img"
+              aria-labelledby="slow-feature-dct-title slow-feature-dct-description">
+              <title id="slow-feature-dct-title">Temporal DCT-II of the prediction target</title>
+              <desc id="slow-feature-dct-description">A timeline of future frames leads to a schematic cosine wave shaded from blue to orange, illustrating the time-invariant and time-varying components distinguished by the DCT.</desc>
               <defs>
-                <linearGradient id="slow-feature-frequency-gradient" gradientUnits="userSpaceOnUse"
-                  x1="584" y1="112" x2="896" y2="112">
-                  <stop class="slow-feature-static" offset="8%"/>
-                  <stop class="slow-feature-dynamic" offset="68%"/>
+                <linearGradient id="slow-feature-cosine-gradient" gradientUnits="userSpaceOnUse"
+                  x1="565" y1="0" x2="885" y2="0">
+                  <stop offset="0%" stop-color="#2f5d8a"/>
+                  <stop offset="100%" stop-color="#c8782a"/>
                 </linearGradient>
               </defs>
-              <g>
-                <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              <g text-anchor="middle">
+                <path class="slow-feature-plot-axis"
                   d="M64 112H364M80 106v12m54-12v12m54-12v12m54-12v12m54-12v12m54-12v12"/>
                 <path fill="currentColor" d="M364 106l12 6-12 6z"/>
-                <g text-anchor="middle">
-                  <text x="80" y="151">t₁</text>
-                  <text x="134" y="151">t₂</text>
-                  <text x="188" y="151">t₃</text>
-                  <text x="242" y="151">t₄</text>
-                  <text x="296" y="151">t₅</text>
-                  <text x="350" y="151">t₆</text>
-                  <text class="slow-feature-axis-caption" x="220" y="195">Time domain</text>
-                </g>
-              </g>
-              <g>
-                <text class="slow-feature-dct-label" x="480" y="88" text-anchor="middle">DCT</text>
-                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6" d="M432 112h83"/>
-                <path fill="currentColor" d="M511 102l19 10-19 10z"/>
+                <text x="80" y="151">t₁</text>
+                <text x="134" y="151">t₂</text>
+                <text x="188" y="151">t₃</text>
+                <text x="242" y="151">t₄</text>
+                <text x="296" y="151">t₅</text>
+                <text x="350" y="151">t₆</text>
+                <text class="slow-feature-axis-caption" x="220" y="195">Time domain</text>
               </g>
               <g text-anchor="middle">
-                <path fill="none" stroke="url(#slow-feature-frequency-gradient)" stroke-linecap="round"
-                  stroke-width="5.4" d="M584 112H882"/>
-                <path class="slow-feature-dynamic" fill="currentColor" d="M881 103l15 9-15 9z"/>
-                <text class="slow-feature-static" x="584" y="151">static</text>
-                <text class="slow-feature-dynamic" x="896" y="151">dynamic</text>
-                <text class="slow-feature-axis-caption" x="740" y="195">Frequency domain</text>
+                <text class="slow-feature-dct-label" x="469" y="90">DCT-II</text>
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4" d="M422 112h81"/>
+                <path fill="currentColor" d="M503 104l15 8-15 8z"/>
+              </g>
+              <g>
+                <path class="slow-feature-plot-axis" d="M551 35v77h338"/>
+                <path fill="currentColor" d="M889 106l12 6-12 6zM545 38l6-12 6 12z"/>
+                <path class="slow-feature-cosine"
+                  d="M565 42C598 42 612 96 645 96S692 42 725 42s47 54 80 54 47-54 80-54"/>
+                <text class="slow-feature-mode-label slow-feature-static" x="551" y="151">Time-invariant</text>
+                <text class="slow-feature-mode-label slow-feature-dynamic" x="901" y="151" text-anchor="end">Time-varying</text>
               </g>
             </svg>
           </li>

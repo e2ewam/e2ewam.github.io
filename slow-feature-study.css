@@ -283,7 +283,7 @@
 
 #study .slow-feature-frequency text {
   fill: currentColor;
-  font-size: 24px;
+  font-size: 27px;
 }
 
 #study .slow-feature-frequency .slow-feature-dct-label {
@@ -292,11 +292,28 @@
 }
 
 #study .slow-feature-frequency .slow-feature-axis-caption {
-  font-size: 34px;
+  font-size: 29px;
   font-weight: 600;
 }
 
-#study .slow-feature-frequency stop { stop-color: currentColor; }
+#study .slow-feature-frequency .slow-feature-mode-label { font-size: 23px; }
+
+#study .slow-feature-plot-axis,
+#study .slow-feature-cosine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#study .slow-feature-plot-axis {
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+#study .slow-feature-cosine {
+  stroke: url(#slow-feature-cosine-gradient);
+  stroke-width: 4;
+}
 
 #study .slow-feature-loss-figure {
   width: max-content;
