@@ -31,6 +31,10 @@
   }
   function release(card) {
     card.playAttempt = null;
+    cancelAnimationFrame(card.posterPaint);
+    card.posterPaint = 0;
+    card.cover.hidden = true;
+    card.cover.removeAttribute('src');
     card.video.pause();
     card.video.removeAttribute('src');
     card.video.load();
@@ -57,6 +61,18 @@
     if (video.playbackRate !== rate) video.playbackRate = rate;
     card.speed.textContent = `${rate}×`;
     card.speed.hidden = rate === 1 || video.paused;
+  }
+  function revealVideoFrame(card) {
+    if (card.cover.hidden || card.posterPaint) return;
+    // Keep the image until the newly decoded frame has reached the compositor.
+    card.posterPaint = requestAnimationFrame(() => {
+      card.posterPaint = requestAnimationFrame(() => {
+        card.posterPaint = 0;
+        if (!card.video.seeking && card.video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+          card.cover.hidden = true;
+        }
+      });
+    });
   }
   function syncPlayback(card) {
     load(card);
@@ -101,6 +117,7 @@
     }
     delete card.video.dataset.source;
     card.video.removeAttribute('poster');
+    card.frame.style.aspectRatio = card.episode?.frameAspect || "";
     card.video.hidden = !card.episode;
     card.empty.hidden = Boolean(card.episode);
     card.frame.classList.toggle('is-empty', !card.episode);
@@ -119,7 +136,13 @@
       return;
     }
     const poster = card.episode.posters?.[card.view] || (card.view === 'top' && card.episode.poster);
-    if (poster) card.video.poster = poster;
+    if (poster) {
+      card.video.poster = poster;
+      if (card.episode.useDecodedPoster) {
+        card.cover.src = poster;
+        card.cover.hidden = false;
+      }
+    }
     card.frame.setAttribute('aria-label', `${card.model.label}: ${task().label}, ${condition().label}, ${card.view[0].toUpperCase() + card.view.slice(1)} camera playback`);
     card.source = card.episode.views[card.view];
     window.applyVideoTone?.(card.video, card.source);
@@ -159,6 +182,7 @@
       selection.task = t.id;
       if (!t.conditions.some(c => c.id === selection.condition)) selection.condition = 'indomain';
       selectButton(tasks, t.id, b => b.dataset.task);
+      if (tasks.scrollWidth > tasks.clientWidth) el.scrollIntoView({block: 'nearest', inline: 'nearest'});
       renderConditions();
       updateVideos();
     });
@@ -188,6 +212,10 @@
     video.setAttribute('aria-hidden', 'true');
     video.setAttribute('playsinline', '');
     video.setAttribute('muted', '');
+    const cover = document.createElement('img');
+    cover.className = 'rollout-first-frame';
+    cover.alt = '';
+    cover.hidden = true;
     const speed = document.createElement('span');
     speed.className = 'rollout-speed';
     speed.setAttribute('aria-hidden', 'true');
@@ -217,10 +245,10 @@
     viewGroup.setAttribute('role', 'group');
     viewGroup.setAttribute('aria-label', `${model.label} camera view`);
     label.append(viewCaption, viewGroup);
-    frame.append(video, speed, error, empty);
+    frame.append(video, cover, speed, error, empty);
     figure.append(title, frame, label);
     grid.append(figure);
-    const card = {model, figure, video, speed, view: 'top', viewButtons: [], error, empty, emptyTitle, frame, viewLabel: label, source: '', resumeAt: 0, inView: false, hovered: false, manualPlaying: false, userPaused: false, playAttempt: null};
+    const card = {model, figure, video, cover, posterPaint: 0, speed, view: 'top', viewButtons: [], error, empty, emptyTitle, frame, viewLabel: label, source: '', resumeAt: 0, inView: false, hovered: false, manualPlaying: false, userPaused: false, playAttempt: null};
     cards.push(card);
     figure.addEventListener('pointerenter', event => {
       if (event.pointerType === 'touch') return;
@@ -268,11 +296,21 @@
       updateSpeed(card);
       syncPlayback(card);
     });
+    video.addEventListener('loadeddata', () => {
+      // Seeking inside frame zero clears the browser's native poster without starting playback.
+      if (!cover.hidden && video.paused && !video.seeking && video.currentTime === 0 && video.duration > .001) {
+        video.currentTime = .001;
+      }
+    });
     video.addEventListener('timeupdate', () => updateSpeed(card));
-    video.addEventListener('seeked', () => updateSpeed(card));
+    video.addEventListener('seeked', () => {
+      updateSpeed(card);
+      revealVideoFrame(card);
+    });
     video.addEventListener('error', () => { if (video.getAttribute('src')) error.hidden = false; });
     video.addEventListener('playing', () => {
       error.hidden = true;
+      revealVideoFrame(card);
       if (!wantsPlayback(card)) video.pause();
       playbackState(card);
     });
