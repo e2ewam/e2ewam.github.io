@@ -72,6 +72,21 @@
 
 #top.pca-hero .affiliations:empty { display: none; }
 
+#top.pca-hero .affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  max-inline-size: min(46vw, 644px);
+  margin-block: 7px 0;
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.45;
+}
+
+#top.pca-hero .affiliations sup {
+  font-size: .75em;
+  line-height: 0;
+}
+
 #top.pca-hero :is(.affiliations, #author-note) { color: var(--muted); }
 #top.pca-hero #author-note { margin-block: 6px 16px; }
 #top.pca-hero .resources { justify-content: start; }
@@ -126,6 +141,7 @@ body:has(#top.pca-hero) > .nav a:focus-visible {
 
   #top.pca-hero h1 > span { display: inline; }
   #top.pca-hero .authors { max-inline-size: none; margin-inline: auto; text-align: center; }
+  #top.pca-hero .affiliations { max-inline-size: none; justify-content: center; }
   #top.pca-hero .resources { justify-content: center; }
 
   #top.pca-hero .pca-hero-visual {

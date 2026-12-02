@@ -4,45 +4,61 @@ window.PROJECT = {
   "authors": [
     {
       "name": "Junming Zhao",
+      "affiliation": "1,2,3",
       "marker": "*",
       "url": "https://junmingzhao20.github.io/"
     },
     {
       "name": "Shi Sheng",
+      "affiliation": "4",
       "marker": "*",
       "url": "https://mikuase-shi.github.io"
     },
     {
       "name": "Jiacheng You",
+      "affiliation": "1,2",
       "url": "https://github.com/YouJiacheng"
     },
     {
       "name": "Chenxi Li",
+      "affiliation": "1",
       "url": "https://chx-li.github.io/"
     },
     {
       "name": "Bowen Hu",
+      "affiliation": "5",
       "url": "https://github.com/IamHBW"
     },
     {
       "name": "Chengbo Yuan",
+      "affiliation": "1,2,3",
       "url": "https://michaelyuancb.github.io/"
     },
     {
       "name": "Yingdong Hu",
+      "affiliation": "3",
       "url": "https://yingdong-hu.github.io/"
     },
     {
       "name": "Weirui Ye",
+      "affiliation": "6",
       "url": "https://yewr.github.io/"
     },
     {
       "name": "Yang Gao",
+      "affiliation": "1,2,3",
       "marker": "†",
       "url": "https://yang-gao.weebly.com/"
     }
   ],
-  "affiliations": [],
+  "affiliations": [
+    "Tsinghua University",
+    "Shanghai Qi Zhi Institute",
+    "Spirit.AI",
+    "Peking University",
+    "Zhejiang University",
+    "Massachusetts Institute of Technology"
+  ],
   "note": "* Equal contribution. † Corresponding author.",
   "resources": [
     {

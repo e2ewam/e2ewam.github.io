@@ -39,7 +39,7 @@ project.authors.forEach(author => {
     el.target = '_blank';
     el.rel = 'noopener';
   }
-  const marker = [author.affiliation, author.marker].filter(value => value != null && value !== '').join('');
+  const marker = [author.affiliation, author.marker].filter(value => value != null && value !== '').join(',');
   if (marker) {
     const sup = document.createElement('sup');
     sup.textContent = marker;
@@ -51,7 +51,9 @@ const affiliations = project.affiliations || [];
 $('affiliations').hidden = affiliations.length === 0;
 affiliations.forEach((affiliation, index) => {
   const el = document.createElement('span');
-  el.textContent = `${index + 1} ${affiliation}`;
+  const number = document.createElement('sup');
+  number.textContent = index + 1;
+  el.append(number, ` ${affiliation}`);
   $('affiliations').append(el);
 });
 project.resources.forEach(resource => {
