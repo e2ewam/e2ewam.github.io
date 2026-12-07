@@ -20,6 +20,46 @@
   line-height: 1.25;
 }
 
+#study .slow-feature-section-title {
+  margin: 0;
+  color: var(--recipe-ink);
+  font-size: clamp(22px, 2.35vw, 30px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+
+#study .slow-feature-variance .slow-feature-ratio-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-block-start: 8px;
+  color: var(--slow-muted);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+#study .slow-feature-ratio-note math { font-size: 1.05rem; }
+
+#study .slow-feature-phenomenon {
+  margin: clamp(14px, 2.25vw, 23px) 0 0;
+  color: var(--recipe-ink);
+  font-size: clamp(16px, 1.57vw, 20px);
+  font-weight: 625;
+  line-height: 1.4;
+}
+
+#study .slow-feature-phenomenon strong {
+  margin-inline-end: .55em;
+  color: var(--recipe-ink);
+}
+
+#study .slow-feature-solution {
+  margin-block-start: clamp(24px, 4vw, 46px);
+  padding-block-start: clamp(19px, 2.9vw, 34px);
+  border-top: 1px solid var(--slow-rule);
+}
 
 #study .slow-feature-panel-label {
   display: block;
@@ -33,8 +73,12 @@
 #study .slow-feature-heading {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   column-gap: 16px;
+  margin-block-end: clamp(13px, 1.65vw, 20px);
+  padding: .52rem clamp(10px, 1.25vw, 16px);
+  border-radius: 4px;
+  background: #eef0f2;
 }
 
 #study .slow-feature-heading .story-replay {
@@ -70,7 +114,7 @@
   justify-items: start;
 }
 
-#study .slow-feature-diagnosis .slow-feature-variance { grid-template-rows: auto 1fr; }
+#study .slow-feature-diagnosis .slow-feature-variance { grid-template-rows: auto 1fr auto; }
 
 #study .slow-feature-diagnosis figcaption {
   display: flex;

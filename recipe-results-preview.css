@@ -1,9 +1,38 @@
 /* The comparison charts reuse the encoder panels, axes and series in paper-figures.css. */
 #study .recipe-preview-chart { max-width: 1060px; }
+#study #result-study-collapse { max-width: none; }
 #study .recipe-results-pair {
   width: min(100%, 920px);
   margin-inline: auto;
   align-items: start;
+}
+#study .recipe-results-with-rank {
+  width: 100%;
+  gap: clamp(6px, 1vw, 13px);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
+}
+#study .recipe-rank-formula {
+  display: grid;
+  gap: .35rem;
+  align-self: center;
+  color: var(--recipe-ink);
+  font-size: clamp(.68rem, .8vw, .78rem);
+}
+#study .recipe-rank-formula math {
+  margin: 0;
+}
+#study .recipe-dual-axis {
+  padding-block: .45rem .3rem;
+  border-block-start: 1px solid var(--story-line);
+}
+#study .recipe-dual-axis svg { max-width: 540px; }
+#study .recipe-result-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .35em 1em;
+  margin: .5rem auto .25rem;
+  font-size: .78rem;
 }
 #study .recipe-result-label {
   fill: #193347;
@@ -15,18 +44,6 @@
   fill: var(--result-ours-strong);
   font-weight: 650;
 }
-#study .recipe-result-group-label {
-  fill: var(--muted);
-  font-size: 10.5px;
-  font-weight: 550;
-  text-anchor: middle;
-}
-#study :is(.recipe-result-group-line, .recipe-result-divider) {
-  fill: none;
-  stroke: #aab7bb;
-  stroke-width: .75;
-}
-#study .recipe-result-divider { stroke-dasharray: 3 3; }
 #study .recipe-result-break {
   fill: none;
   stroke: #193347;
@@ -39,4 +56,14 @@
     max-width: 425px;
     max-height: none;
   }
+}
+
+@media (max-width: 950px) {
+  #study .recipe-results-with-rank { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #study .recipe-rank-formula { grid-column: 3; }
+}
+
+@media (max-width: 680px) {
+  #study .recipe-results-with-rank { grid-template-columns: minmax(0, 1fr); }
+  #study .recipe-rank-formula { grid-column: auto; }
 }

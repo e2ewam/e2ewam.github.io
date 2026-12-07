@@ -15,7 +15,7 @@
 .story-layout .story-mobile, .story-layout #study .story-mobile { display:none; }
 .story-layout .chapter-flow > .story-scale { padding-block:clamp(29px,4vw,54px); }
 .story-layout .story-scale .story-major-title { max-width:none; font-size:clamp(27px,3.2vw,42px); letter-spacing:-.045em; line-height:1.12; }
-.story-layout .story-scale-lead { margin:8px 0 0; color:var(--story-muted); font-size:clamp(15px,1.4vw,18px); line-height:1.5; }
+.story-layout .story-scale-lead { margin:0 0 clamp(20px,3vw,37px); color:var(--story-ink); font-size:clamp(21px,2.2vw,32px); font-weight:670; line-height:1.23; letter-spacing:-.025em; text-wrap:pretty; }
 .story-layout .story-scale-stats { display:flex; flex-wrap:wrap; gap:9px clamp(18px,3vw,34px); margin:17px 0 0; }
 .story-layout .story-scale-stats div { display:flex; align-items:baseline; gap:8px; }
 .story-layout .story-scale-stats dd { order:-1; margin:0; font-size:clamp(19px,2vw,26px); font-weight:650; letter-spacing:-.035em; color:var(--story-ink); line-height:1.12; font-variant-numeric:tabular-nums; }
@@ -25,6 +25,9 @@
 @media(max-width:650px) {
   .story-layout #study .story-desktop { display:none; }
   .story-layout #study .story-mobile { display:grid; gap:12px; }
+}
+@media(min-width:900px) {
+  .story-layout .story-scale-lead span { display:block; }
 }
 @media(prefers-reduced-motion:reduce) { .story-layout .story-scale-stats { animation:none !important; } }
 
