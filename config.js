@@ -73,7 +73,9 @@ window.PROJECT = {
     },
     {
       "label": "Models",
-      "url": null
+      "url": "https://huggingface.co/E2EWAM",
+      "icon": "assets/huggingface.svg",
+      "ariaLabel": "E2EWAM models on Hugging Face"
     }
   ],
   "hero": {
