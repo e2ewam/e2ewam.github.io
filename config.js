@@ -69,7 +69,9 @@ window.PROJECT = {
     },
     {
       "label": "Code",
-      "url": null
+      "url": "https://github.com/JunmingZhao20/E2EWAM",
+      "icon": "assets/github.svg",
+      "ariaLabel": "E2EWAM code on GitHub"
     },
     {
       "label": "Models",
