@@ -216,20 +216,14 @@ window.ROLLOUTS = {
       "condition": "textureOOD",
       "model": "openwam",
       "outcome": "fail",
-      "episodeIndex": 11,
+      "episodeIndex": 2,
       "views": {
-        "top": "media/curated_eval_videos_20261020/fridge/openwam/textureOOD/fail__11of20__brightened/top.mp4?v=20261202-polished-rollouts"
+        "top": "media/rollout-clips/fridge-textureOOD-openwam-02/top.mp4"
       },
       "posters": {
-        "top": "assets/rollouts/fridge-textureood-openwam-fail.png?v=20261202-polished-rollouts"
+        "top": "assets/rollouts/fridge-textureOOD-openwam-02.png"
       },
-      "speed": [
-        [
-          0,
-          5,
-          2
-        ]
-      ],
+      "speed": [],
       "useDecodedPoster": true,
       "frameAspect": "640 / 470"
     },
@@ -238,20 +232,14 @@ window.ROLLOUTS = {
       "condition": "textureOOD",
       "model": "pi05",
       "outcome": "fail",
-      "episodeIndex": 11,
+      "episodeIndex": 4,
       "views": {
-        "top": "media/curated_eval_videos_20261020/fridge/pi05/textureOOD/fail__11of20__brightened/top.mp4?v=20261202-polished-rollouts"
+        "top": "media/rollout-clips/fridge-textureOOD-pi05-04/top.mp4"
       },
       "posters": {
-        "top": "assets/rollouts/fridge-textureood-pi05-fail.png?v=20261202-polished-rollouts"
+        "top": "assets/rollouts/fridge-textureOOD-pi05-04.png"
       },
-      "speed": [
-        [
-          0,
-          4,
-          2
-        ]
-      ],
+      "speed": [],
       "useDecodedPoster": true,
       "frameAspect": "640 / 470"
     },
@@ -260,20 +248,14 @@ window.ROLLOUTS = {
       "condition": "indomain",
       "model": "lwm",
       "outcome": "success",
-      "episodeIndex": 1,
+      "episodeIndex": 5,
       "views": {
-        "top": "media/curated_eval_videos_20261020/cloth/lwm/indomain/success__01of20__brightened/top.mp4?v=20261202-polished-rollouts"
+        "top": "media/rollout-clips/cloth-indomain-lwm-05-bright/top.mp4"
       },
       "posters": {
-        "top": "assets/rollouts/cloth-indomain-lwm-success.png?v=20261202-polished-rollouts"
+        "top": "assets/rollouts/cloth-indomain-lwm-05-bright.png"
       },
-      "speed": [
-        [
-          0,
-          2.8,
-          2
-        ]
-      ],
+      "speed": [],
       "useDecodedPoster": true,
       "frameAspect": "640 / 462"
     },
@@ -282,20 +264,14 @@ window.ROLLOUTS = {
       "condition": "indomain",
       "model": "openwam",
       "outcome": "fail",
-      "episodeIndex": 14,
+      "episodeIndex": 4,
       "views": {
-        "top": "media/curated_eval_videos_20261020/cloth/openwam/indomain/fail__14of20__brightened/top.mp4?v=20261202-polished-rollouts"
+        "top": "media/rollout-clips/cloth-indomain-openwam-04-bright/top.mp4"
       },
       "posters": {
-        "top": "assets/rollouts/cloth-indomain-openwam-fail.png?v=20261202-polished-rollouts"
+        "top": "assets/rollouts/cloth-indomain-openwam-04-bright.png"
       },
-      "speed": [
-        [
-          0,
-          2.7,
-          2
-        ]
-      ],
+      "speed": [],
       "useDecodedPoster": true,
       "frameAspect": "640 / 462"
     },
@@ -304,20 +280,14 @@ window.ROLLOUTS = {
       "condition": "indomain",
       "model": "pi05",
       "outcome": "fail",
-      "episodeIndex": 14,
+      "episodeIndex": 4,
       "views": {
-        "top": "media/curated_eval_videos_20261020/cloth/pi05/indomain/fail__14of20__brightened/top.mp4?v=20261202-polished-rollouts"
+        "top": "media/rollout-clips/cloth-indomain-pi05-04-bright/top.mp4"
       },
       "posters": {
-        "top": "assets/rollouts/cloth-indomain-pi05-fail.png?v=20261202-polished-rollouts"
+        "top": "assets/rollouts/cloth-indomain-pi05-04-bright.png"
       },
-      "speed": [
-        [
-          0,
-          2.7,
-          2
-        ]
-      ],
+      "speed": [],
       "useDecodedPoster": true,
       "frameAspect": "640 / 462"
     },
@@ -392,20 +362,14 @@ window.ROLLOUTS = {
       "condition": "sceneOOD",
       "model": "lwm",
       "outcome": "success",
-      "episodeIndex": 11,
+      "episodeIndex": 6,
       "views": {
-        "top": "media/curated_eval_videos_20261020/cloth/lwm/sceneOOD/success__11of20__brightened/top.mp4?v=20261202-polished-rollouts"
+        "top": "media/rollout-clips/cloth-sceneOOD-lwm-06/top.mp4"
       },
       "posters": {
-        "top": "assets/rollouts/cloth-sceneood-lwm-success.png?v=20261202-polished-rollouts"
+        "top": "assets/rollouts/cloth-sceneOOD-lwm-06.png"
       },
-      "speed": [
-        [
-          0,
-          2.8,
-          2
-        ]
-      ],
+      "speed": [],
       "useDecodedPoster": true,
       "frameAspect": "640 / 462"
     },
@@ -436,20 +400,14 @@ window.ROLLOUTS = {
       "condition": "sceneOOD",
       "model": "pi05",
       "outcome": "fail",
-      "episodeIndex": 10,
+      "episodeIndex": 9,
       "views": {
-        "top": "media/curated_eval_videos_20261020/cloth/pi05/sceneOOD/fail__10of20__original/top.mp4?v=20261202-polished-rollouts"
+        "top": "media/rollout-clips/cloth-sceneOOD-pi05-09/top.mp4"
       },
       "posters": {
-        "top": "assets/rollouts/cloth-sceneood-pi05-fail.png?v=20261202-polished-rollouts"
+        "top": "assets/rollouts/cloth-sceneOOD-pi05-09.png"
       },
-      "speed": [
-        [
-          0,
-          2.8,
-          2
-        ]
-      ],
+      "speed": [],
       "useDecodedPoster": true,
       "frameAspect": "640 / 462"
     },
@@ -610,25 +568,14 @@ window.ROLLOUTS = {
       "condition": "objectOOD",
       "model": "lwm",
       "outcome": "success",
-      "episodeIndex": 19,
+      "episodeIndex": 13,
       "views": {
-        "top": "media/curated_eval_videos_20261020/identifytable/lwm/objectOOD/success__19of20__brightened/top.mp4?v=20261202-polished-rollouts"
+        "top": "media/rollout-clips/identifytable-objectOOD-lwm-13/top.mp4"
       },
       "posters": {
-        "top": "assets/rollouts/identifytable-objectood-lwm-success.png?v=20261202-polished-rollouts"
+        "top": "assets/rollouts/identifytable-objectOOD-lwm-13.png"
       },
-      "speed": [
-        [
-          0,
-          2.8,
-          2
-        ],
-        [
-          24.6,
-          29,
-          2
-        ]
-      ],
+      "speed": [],
       "useDecodedPoster": true,
       "frameAspect": "640 / 432"
     },
